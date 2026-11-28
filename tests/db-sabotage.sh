@@ -61,7 +61,8 @@ arm "the hosting epoch is not compared" $S "        return h->hosting_epoch < 0 
 arm "a host release makes the record stale" $S "    return change < 0 || g_action_record[g_change_action[change]] == PDB_RECORD_CURRENT; => return change < 0;" test-state
 arm "could not test passes" $S "        return in->files != PDB_FILES_SAME || !r->pin_files; => return in->files == PDB_FILES_CHANGED || !r->pin_files;" test-state
 # the store and the check
-arm "a file's digest is not compared" $T "        else if (strcmp(hex, want)) => else if (0)" test-store
+arm "a file's digest is not compared" $T "        else if (strcmp(hex, want) && !recorded_whole(root, path, want)) => else if (0)" test-store
+arm "a digest of before holds for any file" $T "    same = phd_pin_fd_is_elf(fd) == 1 && phd_pin_fd_digest_file(fd, hex) == 0 && !strcmp(hex, want); => same = phd_pin_fd_is_elf(fd) == 1;" test-store
 arm "another bundle is the same plugin" $T "    if (strcmp(c.root, root)) => if (0)" test-store
 arm "a record binds no layout" $T "    r->pin_layout = pinned->tree && => r->pin_layout = 1 ||" test-store
 arm "a layer is written in place" $T "    if (rename(temp, path) != 0) => if (0)" test-store

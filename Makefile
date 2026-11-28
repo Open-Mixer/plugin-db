@@ -131,6 +131,7 @@ test-collect: $(BUILD)/collect_test
 # the store, show and verify through the command
 test-store: $(BIN)
 	PDB=$(BIN) sh tests/store.sh
+	PDB=$(BIN) CC='$(CC)' sh tests/store-elf.sh
 
 # the reader's answer through the command: `plugin-db query --json` over a store built for each of tests/golden/*.json,
 # which ts/test/golden.test.ts holds the TypeScript twin to as well
