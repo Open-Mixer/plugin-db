@@ -23,12 +23,12 @@ typed twice:
 - `contract.d/plugin-db/plugin-db.json`: the domain `plugin-db`, kept by hand at its own version: the address formats
   (`PLUGIN_DB_ADDRESS_FORMATS`, `clap` and `lv2`). They are in no other file: the command reads the words at start-up
   through omx-contract's loader (`libomx-domain`, `OMX_CONTRACT_PATH` for a test), and the C that switches on a format
-  reads the codes in `<plugin-db/plugin_db_codes.h>`, which `make render-codes` renders from the domain and
+  reads the codes in `<plugin-db/codes.h>`, which `make render-codes` renders from the domain and
   `make check-codes` (part of `make check-tools`) holds to it.
 
-omx-contract renders the words of `pin.json` and `db.json` to `<plugin-db/plugin_db_vocabulary.h>`, and the package
+omx-contract renders the words of `pin.json` and `db.json` to `<plugin-db/vocabulary.h>`, and the package
 `plugin-db-contract` puts them in its contract directory. `tools/render-db.py` derives
-`<plugin-db/plugin_db_tables.h>` from all three: each word's index as an enum, the group each word of a grouped item
+`<plugin-db/tables.h>` from all three: each word's index as an enum, the group each word of a grouped item
 falls in (a change's action, an action's record attribute, a state's run, a reason's state), the store's layout and
 every key the schema names. The verdict and pool words of a pin are not plugin-db's: they are the domain `pin` of
 plugin-hostd-protocol (`PIN_VERDICTS`, `PIN_POOLS`, its package `plugin-hostd-protocol-contract` 0.8.0), which the
@@ -161,7 +161,7 @@ twin (`make test-py`), and a rule one of them reads differently is red. `text()`
 word from the catalog of a language (`/usr/share/plugin-db/catalogs`), else the source sentence in English. The
 module has no words of its own: a surface shows the reader's state and reason, never a verdict it computed.
 
-A C program includes `<plugin-db/db.h>` (and `<plugin-db/pin.h>`, which it includes) and links `libplugin-db.a`:
+A C program includes `<plugin-db/api.h>` (and `<plugin-db/pin.h>`, which it includes) and links `libplugin-db.a`:
 
 ```
 cc $(pkg-config --cflags plugin-db) your.c $(pkg-config --libs plugin-db)

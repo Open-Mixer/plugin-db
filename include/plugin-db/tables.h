@@ -11,7 +11,7 @@
  * The store layout is x-plugin-db-store's, PDB_STORE_<NAME>, and every key the schema declares is PDB_KEY_<NAME>.
  */
 
-#include <plugin-db/plugin_db_vocabulary.h>
+#include <plugin-db/vocabulary.h>
 
 /* PIN_VERDICTS */
 enum {

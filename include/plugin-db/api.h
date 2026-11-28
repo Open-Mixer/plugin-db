@@ -24,16 +24,16 @@
  * libcrypto; nothing here loads a plugin. The words are the domain plugin-db's (plugin_db_vocabulary.h) and their indexes,
  * the store's layout and the schema's keys are derived from data/ (plugin_db_tables.h). */
 
-#ifndef PLUGIN_DB_DB_H
-#define PLUGIN_DB_DB_H
+#ifndef PLUGIN_DB_API_H
+#define PLUGIN_DB_API_H
 
 #include <stddef.h>
 
-#include <omxcontract/omx_domain.h>
+#include <omx_domain.h>
 
 #include <plugin-db/pin.h>
-#include <plugin-db/plugin_db_codes.h>
-#include <plugin-db/plugin_db_tables.h>
+#include <plugin-db/codes.h>
+#include <plugin-db/tables.h>
 
 #define PDB_PATH_MAX 4096
 

@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include <plugin-db/db.h>
+#include <plugin-db/api.h>
 
 #define FORMAT_WORD_MAX 32
 

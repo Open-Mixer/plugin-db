@@ -94,7 +94,7 @@ def main():
         p = os.path.join(t, "plugin-db.json")
         json.dump(cut, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
         env = dict(os.environ, PLUGIN_DB_DOMAIN=p)
-        check(render_check(env, "render-db.py", "include/plugin-db/plugin_db_tables.h") != 0,
+        check(render_check(env, "render-db.py", "include/plugin-db/tables.h") != 0,
               "sabotage: a word dropped from the domain makes plugin_db_tables.h's --check red")
         check(render_check(env, "render-py.py", "python/plugin_db/vocabulary.py") != 0,
               "sabotage: a word dropped from the domain makes vocabulary.py's --check red")

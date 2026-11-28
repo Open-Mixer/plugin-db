@@ -48,8 +48,8 @@
 
 #include <openssl/evp.h>
 
-#include <plugin-db/plugin_db_constants.h>
-#include <plugin-db/plugin_db_tables.h> /* and through it plugin_db_vocabulary.h */
+#include <plugin-db/constants.h>
+#include <plugin-db/tables.h> /* and through it plugin_db_vocabulary.h */
 
 #define PHD_PIN_LAYOUT_SCHEME "omx-layout/1"
 #define PHD_PIN_LAYOUT_CLAP   OMX_PLUGIN_DB_PIN_LAYOUT_FORMATS_CLAP

@@ -14,7 +14,7 @@ fresh
 make --no-print-directory -C "$tmp/t" check-rendered >/dev/null || { echo "FAIL check-rendered is red on a clean tree"; exit 1; }
 fresh
 # a word of plugin-db's own pin file format (PLUGIN_DB_PIN_LAYOUT_FORMATS)
-plant include/plugin-db/plugin_db_vocabulary.h 's/_CLAP "clap"/_CLAP "klap"/'
+plant include/plugin-db/vocabulary.h 's/_CLAP "clap"/_CLAP "klap"/'
 if make --no-print-directory -C "$tmp/t" check-rendered >/dev/null 2>&1; then echo "FAIL a header changed by hand stays green"; exit 1; fi
 fresh
 plant contract.d/plugin-db/plugin-db.json 's/"const": "files"/"const": "bytes"/'

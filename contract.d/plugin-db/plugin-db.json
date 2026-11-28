@@ -663,8 +663,7 @@
   "x-render": {
     "c": [
       {
-        "header": "plugin_db_constants.h",
-        "guard": "PLUGIN_DB_CONSTANTS_H",
+        "header": "plugin-db/constants.h",
         "project": "plugin-db",
         "banner": [
           "Rendered by `omx-contract render --target c --package plugin-db` from the domain plugin-db, the numbers",

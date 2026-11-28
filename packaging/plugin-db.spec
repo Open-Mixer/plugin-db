@@ -18,7 +18,7 @@ BuildRequires: plugin-hostd-protocol-devel
 BuildRequires: plugin-hostd-protocol-contract
 # install-contract installs the domains with omx-contract's script
 BuildRequires: omx-contract-devel
-# the format words are read from the domain plugin-db through libomx-domain (omxcontract/omx_domain.h)
+# the format words are read from the domain plugin-db through libomx-domain (omx_domain.h)
 BuildRequires: libomx-domain-devel
 # make test reads the catalogs through omx-contract's reader, imported as omx_contract.catalog
 BuildRequires: python3-omx-contract
@@ -37,12 +37,12 @@ Its documentation is on openmixer.org.
 %package devel
 Summary: The plugin database: headers, a static library and its pkg-config file
 Requires: pkgconfig(libcrypto)
-# db.h includes omxcontract/omx_domain.h, and libplugin-db.a opens the domain plugin-db
+# db.h includes omx_domain.h, and libplugin-db.a opens the domain plugin-db
 Requires: libomx-domain-devel
 Requires: plugin-db-contract = %{version}-%{release}
 
 %description devel
-<plugin-db/pin.h>, header-only, on libc and libcrypto; <plugin-db/db.h> and
+<plugin-db/pin.h>, header-only, on libc and libcrypto; <plugin-db/api.h> and
 libplugin-db.a, the address form, the file collection, the store and the state
 function; the headers of the words and tables rendered from data/, with the
 pkg-config file plugin-db.
@@ -107,11 +107,11 @@ make test
 %doc README.md
 %dir %{_includedir}/plugin-db
 %{_includedir}/plugin-db/pin.h
-%{_includedir}/plugin-db/db.h
-%{_includedir}/plugin-db/plugin_db_vocabulary.h
-%{_includedir}/plugin-db/plugin_db_codes.h
-%{_includedir}/plugin-db/plugin_db_constants.h
-%{_includedir}/plugin-db/plugin_db_tables.h
+%{_includedir}/plugin-db/api.h
+%{_includedir}/plugin-db/vocabulary.h
+%{_includedir}/plugin-db/codes.h
+%{_includedir}/plugin-db/constants.h
+%{_includedir}/plugin-db/tables.h
 %{_libdir}/libplugin-db.a
 %{_libdir}/pkgconfig/plugin-db.pc
 

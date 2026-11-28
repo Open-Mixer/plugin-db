@@ -15,12 +15,12 @@ LIBDIR = $(PREFIX)/lib
 DATADIR = $(PREFIX)/share
 MANDIR = $(DATADIR)/man
 
-HEADERS = include/plugin-db/pin.h include/plugin-db/plugin_db_vocabulary.h include/plugin-db/db.h \
-          include/plugin-db/plugin_db_tables.h include/plugin-db/plugin_db_constants.h include/plugin-db/plugin_db_codes.h
+HEADERS = include/plugin-db/pin.h include/plugin-db/vocabulary.h include/plugin-db/api.h \
+          include/plugin-db/tables.h include/plugin-db/constants.h include/plugin-db/codes.h
 
 # the format words are read from the domain plugin-db through omx-contract's loader (libomx-domain-devel)
-DOMAIN_CFLAGS = $(shell $(PKG_CONFIG) --cflags libomx-domain)
-DOMAIN_LIBS = $(shell $(PKG_CONFIG) --libs libomx-domain)
+DOMAIN_CFLAGS = $(shell $(PKG_CONFIG) --cflags omx-contract-domain)
+DOMAIN_LIBS = $(shell $(PKG_CONFIG) --libs omx-contract-domain)
 # the command and the test harnesses read the domain from the owner's contract.d (OMX_CONTRACT_PATH, omx-contract's
 # docs/consumer-move.md step 5); the library entry never reads it
 export OMX_CONTRACT_PATH ?= $(CURDIR)/contract.d
@@ -77,7 +77,7 @@ install-python:
 # ---------------------------------------------------------------------------------------------------------------------
 # tests: no plugin, no daemon
 
-# no translation unit sees both plugin-hostd/protocol.h and plugin_db_codes.h (tests/tu-split.sh)
+# no translation unit sees both plugin-hostd-protocol/surface.h and plugin_db_codes.h (tests/tu-split.sh)
 test-tu-split:
 	CC='$(CC)' CFLAGS='$(PROTOCOL_CFLAGS) $(DOMAIN_CFLAGS) $(CRYPTO_CFLAGS)' sh tests/tu-split.sh
 
@@ -114,10 +114,10 @@ test-pin-elf: tests/pin_digest
 
 # plugin_db_tables.h is what tools/render-db.py derives from data/ (python3 only: part of make test)
 check-tables:
-	python3 tools/render-db.py --check data include/plugin-db/plugin_db_tables.h
+	python3 tools/render-db.py --check data include/plugin-db/tables.h
 
 render-tables:
-	python3 tools/render-db.py data include/plugin-db/plugin_db_tables.h
+	python3 tools/render-db.py data include/plugin-db/tables.h
 
 $(BUILD)/%_test: tests/%_test.c $(LIB)
 	$(CC) $(ALL_CFLAGS) $(LDFLAGS) -o $@ $< $(LIB) $(CRYPTO_LIBS) $(DOMAIN_LIBS)
@@ -297,13 +297,13 @@ test-rendered-sabotage:
 	sh tests/rendered-sabotage.sh
 
 # contract.d/plugin-db/plugin-db.json is the domain, kept by hand: it is in the one formatting and validates, and
-# include/plugin-db/plugin_db_codes.h is what omx-contract renders from it (its x-c-codes items only)
+# include/plugin-db/codes.h is what omx-contract renders from it (its x-c-codes items only)
 check-codes render-codes:
 	@command -v $(firstword $(OMX_CONTRACT)) >/dev/null || { echo "$@: no omx-contract command: install omx-contract" >&2; exit 1; }
 	python3 tools/one-source.py data contract.d
 	$(OMX_CONTRACT) fmt --check --contract-dir contract.d
 	$(OMX_CONTRACT) validate --contract-dir contract.d
-	$(OMX_CONTRACT) render --target c --package plugin-db --contract-dir contract.d --out include/plugin-db $(if $(filter check-codes,$@),--check)
+	$(OMX_CONTRACT) render --target c --package plugin-db --contract-dir contract.d --out include $(if $(filter check-codes,$@),--check)
 
 # the domain installed, opened by the loader (omx-domain), the codes header, the start-up read and its refusals
 test-domain: $(BIN) $(BUILD)/formats_test
@@ -315,7 +315,7 @@ test-domain: $(BIN) $(BUILD)/formats_test
 # domain document, contract.d/plugin-db/plugin-db.json, as it is in plugin-hostd-protocol's copy of the header
 render-words check-rendered:
 	@command -v $(firstword $(OMX_CONTRACT)) >/dev/null || { echo "$@: no $(OMX_CONTRACT) command: install omx-contract" >&2; exit 1; }
-	$(OMX_CONTRACT) render --target c --package $(NAME) --contract-dir contract.d --with-domain contract.d/plugin-db --out include/plugin-db \
+	$(OMX_CONTRACT) render --target c --package $(NAME) --contract-dir contract.d --with-domain contract.d/plugin-db --out include \
 	  $(if $(filter check-rendered,$@),--check)
 
 # ---------------------------------------------------------------------------------------------------------------------

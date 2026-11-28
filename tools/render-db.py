@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Pau Aliagas <linuxnow@gmail.com>
-"""Derive include/plugin-db/plugin_db_tables.h from the domain plugin-db (tools/dbwords.py), data/store.schema.json and the domain pin of
+"""Derive include/plugin-db/tables.h from the domain plugin-db (tools/dbwords.py), data/store.schema.json and the domain pin of
 plugin-hostd-protocol (the verdict and pool words of a pin: tools/pinwords.py).
 
 The words themselves are omx-contract's render (plugin_db_vocabulary.h); this adds what that render does not carry:
@@ -55,7 +55,7 @@ def render(data_dir):
         " * The store layout is x-plugin-db-store's, PDB_STORE_<NAME>, and every key the schema declares is PDB_KEY_<NAME>.",
         " */",
         "",
-        "#include <plugin-db/plugin_db_vocabulary.h>",
+        "#include <plugin-db/vocabulary.h>",
         "",
     ]
     index = {}
