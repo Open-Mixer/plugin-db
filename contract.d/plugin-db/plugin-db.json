@@ -88,7 +88,7 @@
           {
             "const": "reference",
             "title": "reference",
-            "description": "a record from a reference machine, installed by plugin-db-qualification, read only",
+            "description": "a record from a reference machine, installed by plugin-qualification-db, read only",
             "x-code": 5
           },
           {
