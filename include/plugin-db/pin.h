@@ -19,7 +19,8 @@
  */
 
 /** @file
- * The pin of a plugin, computed once: the SHA-256 of a file over an open descriptor, and the fingerprint of a
+ * The pin of a plugin, computed once: the digest of a file over an open descriptor (elf-load/1 of an ELF file, the
+ * segments the loader maps; file/1, all its bytes, of every other: README, The digest of a file), and the fingerprint of a
  * parameter layout in the omx-layout/1 serialisation, with the rules of what is a pin's and what is not. Header-only,
  * on libc and libcrypto. A host fills the neutral records below from its own standard interface (CLAP params, LV2
  * control ports) and calls the digest; nothing else writes these bytes. A change to the serialisation is a new scheme,
@@ -41,6 +42,8 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
+#include <sys/types.h>
 #include <unistd.h>
 
 #include <openssl/evp.h>
@@ -111,13 +114,21 @@ static inline int phd_sha256_hex(const void *data, size_t size, char hex[PHD_SHA
     return phd_sha256_final(&c, hex);
 }
 
-/* the SHA-256 of everything an open descriptor holds, read from its start; 0, or -1 when it cannot be read */
-static inline int phd_pin_fd_digest(int fd, char hex[PHD_SHA256_HEX_LEN + 1])
+/* ---------------------------------------------------------------- the digest of a file (README, The digest of a file) */
+
+/* the two schemes of a file's digest, named as omx-layout/1 is: the scheme, a slash, its serialisation's version */
+#define PHD_PIN_FILE_SCHEME_ELF_LOAD "elf-load/1"
+#define PHD_PIN_FILE_SCHEME_FILE     "file/1"
+
+/* the file/1 digest: the SHA-256 of everything an open descriptor holds, read from its start, whatever the file is;
+ * 0, or -1 when it cannot be read. Every digest recorded before the schemes is this one. */
+static inline int phd_pin_fd_digest_file(int fd, char hex[PHD_SHA256_HEX_LEN + 1])
 {
     unsigned char buffer[65536];
     phd_sha256_t c;
     ssize_t got;
 
+    hex[0] = '\0';
     if (lseek(fd, 0, SEEK_SET) != 0)
         return -1;
     phd_sha256_init(&c);
@@ -131,6 +142,227 @@ static inline int phd_pin_fd_digest(int fd, char hex[PHD_SHA256_HEX_LEN + 1])
         phd_sha256_update(&c, buffer, (size_t)got);
     }
     return phd_sha256_final(&c, hex);
+}
+
+/* `size` bytes at `offset`, all of them, or -1 */
+static inline int phd_pin_pread_all(int fd, void *to, size_t size, uint64_t offset)
+{
+    unsigned char *at = (unsigned char *)to;
+
+    while (size)
+    {
+        ssize_t got = pread(fd, at, size, (off_t)offset);
+
+        if (got <= 0)
+            return -1;
+        at += got;
+        size -= (size_t)got;
+        offset += (uint64_t)got;
+    }
+    return 0;
+}
+
+/* an unsigned field of `size` bytes (2, 4 or 8) at `p`, in the file's byte order (`msb`) */
+static inline uint64_t phd_pin_elf_word(const unsigned char *p, int size, int msb)
+{
+    uint64_t v = 0;
+    int n;
+
+    for (n = 0; n < size; n++)
+        v |= (uint64_t)p[msb ? size - 1 - n : n] << (8 * n);
+    return v;
+}
+
+static inline void phd_pin_le64(phd_sha256_t *c, uint64_t v)
+{
+    unsigned char b[8];
+    int n;
+
+    for (n = 0; n < 8; n++)
+        b[n] = (unsigned char)(v >> (8 * n));
+    phd_sha256_update(c, b, 8);
+}
+
+/* the most file ranges read as zeros: the ELF header's section header fields and the build id notes */
+#define PHD_PIN_ELF_MASKS 64
+
+typedef struct PHD_PIN_ELF_RANGE_T {
+    uint64_t from, to; /* [from, to) of the file */
+} phd_pin_elf_range_t;
+
+/* 1 when the open file is an ELF file (its first four bytes 0x7f 'E' 'L' 'F'), 0 when it is not, -1 when it cannot be
+ * read. A file shorter than four bytes is no ELF file. */
+static inline int phd_pin_fd_is_elf(int fd)
+{
+    unsigned char magic[4];
+    ssize_t got = pread(fd, magic, sizeof(magic), 0);
+
+    if (got < 0)
+        return -1;
+    return got == 4 && magic[0] == 0x7f && magic[1] == 'E' && magic[2] == 'L' && magic[3] == 'F';
+}
+
+/* the scheme of the digest phd_pin_fd_digest takes of the open file, PHD_PIN_FILE_SCHEME_ELF_LOAD or _FILE; NULL when it
+ * cannot be read */
+static inline const char *phd_pin_fd_scheme(int fd)
+{
+    int elf = phd_pin_fd_is_elf(fd);
+
+    return elf < 0 ? NULL : elf ? PHD_PIN_FILE_SCHEME_ELF_LOAD : PHD_PIN_FILE_SCHEME_FILE;
+}
+
+/* the elf-load/1 digest of an open ELF file: 0, or -1 when it cannot be read or walked (README) */
+static inline int phd_pin_fd_digest_elf(int fd, char hex[PHD_SHA256_HEX_LEN + 1])
+{
+    unsigned char eh[64], ph[56], buffer[65536];
+    phd_pin_elf_range_t mask[PHD_PIN_ELF_MASKS];
+    struct stat st;
+    uint64_t size, phoff, k;
+    int is64, msb, phentsize, phnum, nmask = 0, nload = 0, n, m;
+    phd_sha256_t c;
+
+    hex[0] = '\0';
+    if (fstat(fd, &st) != 0 || st.st_size < 0)
+        return -1;
+    size = (uint64_t)st.st_size;
+    if (size < 52 || phd_pin_pread_all(fd, eh, size < 64 ? 52 : 64, 0) != 0)
+        return -1;
+    if (eh[4] != 1 && eh[4] != 2) /* EI_CLASS: ELFCLASS32, ELFCLASS64 */
+        return -1;
+    if (eh[5] != 1 && eh[5] != 2) /* EI_DATA: ELFDATA2LSB, ELFDATA2MSB */
+        return -1;
+    is64 = eh[4] == 2;
+    msb = eh[5] == 2;
+    if (is64 && size < 64)
+        return -1;
+    phoff = phd_pin_elf_word(eh + (is64 ? 32 : 28), is64 ? 8 : 4, msb);
+    phentsize = (int)phd_pin_elf_word(eh + (is64 ? 54 : 42), 2, msb);
+    phnum = (int)phd_pin_elf_word(eh + (is64 ? 56 : 44), 2, msb);
+    if (phentsize != (is64 ? 56 : 32) || phnum == 0xffff || phnum == 0)
+        return -1;
+    if (phoff > size || (uint64_t)phnum * (uint64_t)phentsize > size - phoff)
+        return -1;
+    /* e_shoff, e_shentsize, e_shnum, e_shstrndx: where the section headers are, never read by the loader */
+    mask[nmask].from = is64 ? 40 : 32;
+    mask[nmask].to = mask[nmask].from + (is64 ? 8 : 4);
+    nmask++;
+    mask[nmask].from = is64 ? 58 : 46;
+    mask[nmask].to = is64 ? 64 : 52;
+    nmask++;
+    /* the descriptor of every GNU build id note of every PT_NOTE segment */
+    for (n = 0; n < phnum; n++)
+    {
+        uint64_t type, off, filesz, at, al;
+
+        if (phd_pin_pread_all(fd, ph, (size_t)phentsize, phoff + (uint64_t)n * (uint64_t)phentsize) != 0)
+            return -1;
+        type = phd_pin_elf_word(ph, 4, msb);
+        if (type == 1)
+            nload++;
+        if (type != 4) /* PT_NOTE */
+            continue;
+        off = phd_pin_elf_word(ph + (is64 ? 8 : 4), is64 ? 8 : 4, msb);
+        filesz = phd_pin_elf_word(ph + (is64 ? 32 : 16), is64 ? 8 : 4, msb);
+        /* a note's descriptor and the next note begin at the segment's alignment, 8 (.note.gnu.property) or 4 */
+        al = phd_pin_elf_word(ph + (is64 ? 48 : 28), is64 ? 8 : 4, msb) == 8 ? 8 : 4;
+        if (off > size || filesz > size - off)
+            return -1;
+        for (at = 0; at + 12 <= filesz;)
+        {
+            unsigned char nh[12], name[4];
+            uint64_t namesz, descsz, ntype, desc, next;
+
+            if (phd_pin_pread_all(fd, nh, 12, off + at) != 0)
+                return -1;
+            namesz = phd_pin_elf_word(nh, 4, msb);
+            descsz = phd_pin_elf_word(nh + 4, 4, msb);
+            ntype = phd_pin_elf_word(nh + 8, 4, msb);
+            desc = (at + 12 + namesz + al - 1) & ~(al - 1);
+            next = (desc + descsz + al - 1) & ~(al - 1);
+            if (desc > filesz || descsz > filesz - desc)
+                return -1;
+            if (ntype == 3 && namesz == 4 && phd_pin_pread_all(fd, name, 4, off + at + 12) == 0 && !memcmp(name, "GNU", 4))
+            {
+                if (nmask == PHD_PIN_ELF_MASKS)
+                    return -1;
+                mask[nmask].from = off + desc;
+                mask[nmask].to = off + desc + descsz;
+                nmask++;
+            }
+            at = next;
+        }
+    }
+    if (!nload)
+        return -1;
+    phd_sha256_init(&c);
+    phd_sha256_update(&c, "elf-load/1\n", 11);
+    for (n = 0; n < phnum; n++)
+    {
+        uint64_t off, vaddr, filesz, memsz, flags, align;
+
+        if (phd_pin_pread_all(fd, ph, (size_t)phentsize, phoff + (uint64_t)n * (uint64_t)phentsize) != 0)
+            goto fail;
+        if (phd_pin_elf_word(ph, 4, msb) != 1) /* PT_LOAD */
+            continue;
+        if (is64)
+        {
+            flags = phd_pin_elf_word(ph + 4, 4, msb);
+            off = phd_pin_elf_word(ph + 8, 8, msb);
+            vaddr = phd_pin_elf_word(ph + 16, 8, msb);
+            filesz = phd_pin_elf_word(ph + 32, 8, msb);
+            memsz = phd_pin_elf_word(ph + 40, 8, msb);
+            align = phd_pin_elf_word(ph + 48, 8, msb);
+        }
+        else
+        {
+            off = phd_pin_elf_word(ph + 4, 4, msb);
+            vaddr = phd_pin_elf_word(ph + 8, 4, msb);
+            filesz = phd_pin_elf_word(ph + 16, 4, msb);
+            memsz = phd_pin_elf_word(ph + 20, 4, msb);
+            flags = phd_pin_elf_word(ph + 24, 4, msb);
+            align = phd_pin_elf_word(ph + 28, 4, msb);
+        }
+        if (off > size || filesz > size - off)
+            goto fail;
+        phd_pin_le64(&c, vaddr);
+        phd_pin_le64(&c, memsz);
+        phd_pin_le64(&c, filesz);
+        phd_pin_le64(&c, flags);
+        phd_pin_le64(&c, align);
+        for (k = 0; k < filesz;)
+        {
+            size_t chunk = filesz - k < sizeof(buffer) ? (size_t)(filesz - k) : sizeof(buffer);
+            uint64_t from = off + k, to = from + chunk;
+
+            if (phd_pin_pread_all(fd, buffer, chunk, from) != 0)
+                goto fail;
+            for (m = 0; m < nmask; m++)
+                if (mask[m].from < to && mask[m].to > from)
+                {
+                    uint64_t a = mask[m].from > from ? mask[m].from : from, b = mask[m].to < to ? mask[m].to : to;
+
+                    memset(buffer + (a - from), 0, (size_t)(b - a));
+                }
+            phd_sha256_update(&c, buffer, chunk);
+            k += chunk;
+        }
+    }
+    return phd_sha256_final(&c, hex);
+fail:
+    phd_sha256_abandon(&c);
+    return -1;
+}
+
+/* THE digest of a file a pin holds: elf-load/1 of an ELF file, file/1 of every other (README, The digest of a file;
+ * phd_pin_fd_scheme names which). 0, or -1 when the file cannot be read, or says ELF and cannot be walked. */
+static inline int phd_pin_fd_digest(int fd, char hex[PHD_SHA256_HEX_LEN + 1])
+{
+    int elf = phd_pin_fd_is_elf(fd);
+
+    hex[0] = '\0';
+    if (elf < 0)
+        return -1;
+    return elf ? phd_pin_fd_digest_elf(fd, hex) : phd_pin_fd_digest_file(fd, hex);
 }
 
 /* whether s is a digest as a pin writes it: 64 lowercase hex digits */

@@ -107,6 +107,9 @@ static void file_digest(void)
     check_hex(hex, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "the file holding abc");
     check(phd_pin_fd_digest(fd, hex) == 0, "the same descriptor again");
     check_hex(hex, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "the file holding abc, again");
+    check(phd_pin_fd_scheme(fd) && !strcmp(phd_pin_fd_scheme(fd), "file/1"), "a file that is no ELF file is file/1");
+    check(phd_pin_fd_digest_file(fd, hex) == 0, "its whole-file digest");
+    check_hex(hex, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "file/1 is the digest of every byte");
     close(fd);
     unlink(path);
     check(phd_pin_fd_digest(fd, hex) != 0, "a closed descriptor is an error, not a digest");

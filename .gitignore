@@ -1,4 +1,5 @@
 /build/
 /tests/pin_test
+/tests/pin_digest
 fuzz/findings/
 __pycache__/

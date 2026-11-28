@@ -81,7 +81,7 @@ install-python:
 test-tu-split:
 	CC='$(CC)' CFLAGS='$(PROTOCOL_CFLAGS) $(DOMAIN_CFLAGS) $(CRYPTO_CFLAGS)' sh tests/tu-split.sh
 
-test: test-tu-split test-constants-alone test-pin test-pin-read test-pin-old-items check-tables check-ts test-py test-state test-collect test-store test-golden test-install test-owner-manifest test-sabotage test-db-sabotage version-check test-version-check check-control
+test: test-tu-split test-constants-alone test-pin test-pin-elf test-pin-read test-pin-old-items check-tables check-ts test-py test-state test-collect test-store test-golden test-install test-owner-manifest test-sabotage test-db-sabotage version-check test-version-check check-control
 
 tests/pin_test: tests/pin_test.c $(HEADERS)
 	$(CC) -Iinclude $(CRYPTO_CFLAGS) $(CFLAGS) -Werror -o $@ tests/pin_test.c $(CRYPTO_LIBS)
@@ -99,6 +99,15 @@ test-pin-old-items:
 
 test-pin: tests/pin_test
 	./tests/pin_test
+
+# the digest of a file on files built here (README, "The digest of a file"): a debug-only rebuild keeps the pin and
+# moves the file/1 digest, a code change moves the pin, and pin.h agrees with tests/elf_load_oracle.py, the README's
+tests/pin_digest: tests/pin_digest.c $(HEADERS)
+	$(CC) -Iinclude $(CRYPTO_CFLAGS) $(CFLAGS) -Werror -o $@ tests/pin_digest.c $(CRYPTO_LIBS)
+
+.PHONY: test-pin-elf
+test-pin-elf: tests/pin_digest
+	CC='$(CC)' sh tests/pin-elf.sh ./tests/pin_digest
 
 # plugin_db_tables.h is what tools/render-db.py derives from data/ (python3 only: part of make test)
 check-tables:
