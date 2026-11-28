@@ -62,7 +62,8 @@ host loads the bundle plugin-db pins; plugin-hostd took the first bundle in path
 A pin holds one digest for every file of the plugin (`phd_pin_fd_digest`, `pin.h`), and a pin holds while every
 digest is the same: the pin keeps the plugin's qualification. The digest is of what the plugin IS when it runs, so a
 change that only the debugger sees (debug info, the build id, a `.gnu_debuglink` CRC) keeps the pin and the
-qualification (owner, 2026-11-28). Two schemes, the words of `PLUGIN_DB_PIN_FILE_SCHEMES`; the scheme is the file's,
+qualification (owner, 2026-11-28). Two schemes, named as `omx-layout/1` is (`PHD_PIN_FILE_SCHEME_ELF_LOAD`,
+`PHD_PIN_FILE_SCHEME_FILE` in `pin.h`); the scheme is the file's,
 decided by its first four bytes and never by its name:
 
 - **`elf-load/1`**, a file whose first four bytes are `0x7f 'E' 'L' 'F'` (a `.clap`, an LV2 binary): the SHA-256 of
