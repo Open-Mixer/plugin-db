@@ -108,6 +108,9 @@ tests/pin_digest: tests/pin_digest.c $(HEADERS)
 .PHONY: test-pin-elf
 test-pin-elf: tests/pin_digest
 	CC='$(CC)' sh tests/pin-elf.sh ./tests/pin_digest
+	@# a consumer that compiles under strict ISO C (plugin-qualification-db's reader) includes pin.h with no feature macro
+	printf '#include <plugin-db/pin.h>\nint main(void) { char h[65]; return phd_pin_fd_digest(0, h); }\n' | \
+	  $(CC) -std=c11 -Wall -Wextra -Werror -Iinclude $(CRYPTO_CFLAGS) -fsyntax-only -x c - && echo "PASS pin-elf: pin.h builds under -std=c11 with no feature macro"
 
 # plugin_db_tables.h is what tools/render-db.py derives from data/ (python3 only: part of make test)
 check-tables:

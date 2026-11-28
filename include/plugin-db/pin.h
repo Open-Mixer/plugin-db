@@ -144,20 +144,22 @@ static inline int phd_pin_fd_digest_file(int fd, char hex[PHD_SHA256_HEX_LEN + 1
     return phd_sha256_final(&c, hex);
 }
 
-/* `size` bytes at `offset`, all of them, or -1 */
+/* `size` bytes at `offset`, all of them, or -1. lseek and read, which <unistd.h> declares under any C standard a
+ * consumer compiles with (pread needs a feature macro) */
 static inline int phd_pin_pread_all(int fd, void *to, size_t size, uint64_t offset)
 {
     unsigned char *at = (unsigned char *)to;
 
+    if (lseek(fd, (off_t)offset, SEEK_SET) != (off_t)offset)
+        return -1;
     while (size)
     {
-        ssize_t got = pread(fd, at, size, (off_t)offset);
+        ssize_t got = read(fd, at, size);
 
         if (got <= 0)
             return -1;
         at += got;
         size -= (size_t)got;
-        offset += (uint64_t)got;
     }
     return 0;
 }
@@ -195,11 +197,16 @@ typedef struct PHD_PIN_ELF_RANGE_T {
 static inline int phd_pin_fd_is_elf(int fd)
 {
     unsigned char magic[4];
-    ssize_t got = pread(fd, magic, sizeof(magic), 0);
+    size_t have = 0;
+    ssize_t got = 1;
 
+    if (lseek(fd, 0, SEEK_SET) != 0)
+        return -1;
+    while (have < sizeof(magic) && (got = read(fd, magic + have, sizeof(magic) - have)) > 0)
+        have += (size_t)got;
     if (got < 0)
         return -1;
-    return got == 4 && magic[0] == 0x7f && magic[1] == 'E' && magic[2] == 'L' && magic[3] == 'F';
+    return have == 4 && magic[0] == 0x7f && magic[1] == 'E' && magic[2] == 'L' && magic[3] == 'F';
 }
 
 /* the scheme of the digest phd_pin_fd_digest takes of the open file, PHD_PIN_FILE_SCHEME_ELF_LOAD or _FILE; NULL when it
