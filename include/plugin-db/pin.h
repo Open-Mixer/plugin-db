@@ -117,10 +117,10 @@ static inline int phd_sha256_hex(const void *data, size_t size, char hex[PHD_SHA
 /* ---------------------------------------------------------------- the digest of a file (README, The digest of a file) */
 
 /* the two schemes of a file's digest, named as omx-layout/1 is: the scheme, a slash, its serialisation's version */
-#define PHD_PIN_FILE_SCHEME_ELF_LOAD "elf-load/1"
-#define PHD_PIN_FILE_SCHEME_FILE     "file/1"
+#define PHD_PIN_FILE_SCHEME_ELF_LOAD "elf-load/1" /**< of an ELF file: the segments the loader maps */
+#define PHD_PIN_FILE_SCHEME_FILE     "file/1"     /**< of every other file: all its bytes */
 
-/* the file/1 digest: the SHA-256 of everything an open descriptor holds, read from its start, whatever the file is;
+/** the file/1 digest: the SHA-256 of everything an open descriptor holds, read from its start, whatever the file is;
  * 0, or -1 when it cannot be read. Every digest recorded before the schemes is this one. */
 static inline int phd_pin_fd_digest_file(int fd, char hex[PHD_SHA256_HEX_LEN + 1])
 {
@@ -144,7 +144,7 @@ static inline int phd_pin_fd_digest_file(int fd, char hex[PHD_SHA256_HEX_LEN + 1
     return phd_sha256_final(&c, hex);
 }
 
-/* `size` bytes at `offset`, all of them, or -1. lseek and read, which <unistd.h> declares under any C standard a
+/** `size` bytes at `offset`, all of them, or -1. lseek and read, which <unistd.h> declares under any C standard a
  * consumer compiles with (pread needs a feature macro) */
 static inline int phd_pin_pread_all(int fd, void *to, size_t size, uint64_t offset)
 {
@@ -164,7 +164,7 @@ static inline int phd_pin_pread_all(int fd, void *to, size_t size, uint64_t offs
     return 0;
 }
 
-/* an unsigned field of `size` bytes (2, 4 or 8) at `p`, in the file's byte order (`msb`) */
+/** an unsigned field of `size` bytes (2, 4 or 8) at `p`, in the file's byte order (`msb`) */
 static inline uint64_t phd_pin_elf_word(const unsigned char *p, int size, int msb)
 {
     uint64_t v = 0;
@@ -175,6 +175,7 @@ static inline uint64_t phd_pin_elf_word(const unsigned char *p, int size, int ms
     return v;
 }
 
+/** `v` fed to the digest `c` as 8 bytes, least significant first (the framing of elf-load/1) */
 static inline void phd_pin_le64(phd_sha256_t *c, uint64_t v)
 {
     unsigned char b[8];
@@ -185,14 +186,16 @@ static inline void phd_pin_le64(phd_sha256_t *c, uint64_t v)
     phd_sha256_update(c, b, 8);
 }
 
-/* the most file ranges read as zeros: the ELF header's section header fields and the build id notes */
+/** the most file ranges read as zeros: the ELF header's section header fields and the build id notes */
 #define PHD_PIN_ELF_MASKS 64
 
+/** a range of the file the elf-load/1 digest reads as zeros */
 typedef struct PHD_PIN_ELF_RANGE_T {
-    uint64_t from, to; /* [from, to) of the file */
+    uint64_t from; /**< the first byte of the range */
+    uint64_t to;   /**< the byte after the range: [from, to) of the file */
 } phd_pin_elf_range_t;
 
-/* 1 when the open file is an ELF file (its first four bytes 0x7f 'E' 'L' 'F'), 0 when it is not, -1 when it cannot be
+/** 1 when the open file is an ELF file (its first four bytes 0x7f 'E' 'L' 'F'), 0 when it is not, -1 when it cannot be
  * read. A file shorter than four bytes is no ELF file. */
 static inline int phd_pin_fd_is_elf(int fd)
 {
@@ -209,7 +212,7 @@ static inline int phd_pin_fd_is_elf(int fd)
     return have == 4 && magic[0] == 0x7f && magic[1] == 'E' && magic[2] == 'L' && magic[3] == 'F';
 }
 
-/* the scheme of the digest phd_pin_fd_digest takes of the open file, PHD_PIN_FILE_SCHEME_ELF_LOAD or _FILE; NULL when it
+/** the scheme of the digest phd_pin_fd_digest takes of the open file, PHD_PIN_FILE_SCHEME_ELF_LOAD or _FILE; NULL when it
  * cannot be read */
 static inline const char *phd_pin_fd_scheme(int fd)
 {
@@ -218,7 +221,7 @@ static inline const char *phd_pin_fd_scheme(int fd)
     return elf < 0 ? NULL : elf ? PHD_PIN_FILE_SCHEME_ELF_LOAD : PHD_PIN_FILE_SCHEME_FILE;
 }
 
-/* the elf-load/1 digest of an open ELF file: 0, or -1 when it cannot be read or walked (README) */
+/** the elf-load/1 digest of an open ELF file: 0, or -1 when it cannot be read or walked (README) */
 static inline int phd_pin_fd_digest_elf(int fd, char hex[PHD_SHA256_HEX_LEN + 1])
 {
     unsigned char eh[64], ph[56], buffer[65536];
