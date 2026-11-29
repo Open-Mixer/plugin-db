@@ -81,7 +81,7 @@ install-python:
 test-tu-split:
 	CC='$(CC)' CFLAGS='$(PROTOCOL_CFLAGS) $(DOMAIN_CFLAGS) $(CRYPTO_CFLAGS)' sh tests/tu-split.sh
 
-test: test-tu-split test-constants-alone test-pin test-pin-read test-pin-old-items check-tables check-ts test-py test-state test-collect test-store test-golden test-install test-owner-manifest test-sabotage test-db-sabotage version-check test-version-check check-control
+test: test-tu-split test-constants-alone test-pin test-pin-elf test-pin-read test-pin-old-items check-tables check-ts test-py test-state test-collect test-store test-golden test-install test-owner-manifest test-sabotage test-db-sabotage version-check test-version-check check-control
 
 tests/pin_test: tests/pin_test.c $(HEADERS)
 	$(CC) -Iinclude $(CRYPTO_CFLAGS) $(CFLAGS) -Werror -o $@ tests/pin_test.c $(CRYPTO_LIBS)
@@ -99,6 +99,18 @@ test-pin-old-items:
 
 test-pin: tests/pin_test
 	./tests/pin_test
+
+# the digest of a file on files built here (README, "The digest of a file"): a debug-only rebuild keeps the pin and
+# moves the file/1 digest, a code change moves the pin, and pin.h agrees with tests/elf_load_oracle.py, the README's
+tests/pin_digest: tests/pin_digest.c $(HEADERS)
+	$(CC) -Iinclude $(CRYPTO_CFLAGS) $(CFLAGS) -Werror -o $@ tests/pin_digest.c $(CRYPTO_LIBS)
+
+.PHONY: test-pin-elf
+test-pin-elf: tests/pin_digest
+	CC='$(CC)' sh tests/pin-elf.sh ./tests/pin_digest
+	@# a consumer that compiles under strict ISO C (plugin-qualification-db's reader) includes pin.h with no feature macro
+	printf '#include <plugin-db/pin.h>\nint main(void) { char h[65]; return phd_pin_fd_digest(0, h); }\n' | \
+	  $(CC) -std=c11 -Wall -Wextra -Werror -Iinclude $(CRYPTO_CFLAGS) -fsyntax-only -x c - && echo "PASS pin-elf: pin.h builds under -std=c11 with no feature macro"
 
 # plugin_db_tables.h is what tools/render-db.py derives from data/ (python3 only: part of make test)
 check-tables:
@@ -122,6 +134,7 @@ test-collect: $(BUILD)/collect_test
 # the store, show and verify through the command
 test-store: $(BIN)
 	PDB=$(BIN) sh tests/store.sh
+	PDB=$(BIN) CC='$(CC)' sh tests/store-elf.sh
 
 # the reader's answer through the command: `plugin-db query --json` over a store built for each of tests/golden/*.json,
 # which ts/test/golden.test.ts holds the TypeScript twin to as well

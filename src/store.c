@@ -581,6 +581,23 @@ static int digest_of(const char *root, const char *path, char hex[PHD_SHA256_HEX
     return rc;
 }
 
+/* whether `want`, a digest a pinned layer recorded before the schemes (README, The digest of a file), is the file/1
+ * digest of the file at `path`: then it is the file the pin was taken of, and the digest holds for it and no other */
+static int recorded_whole(const char *root, const char *path, const char *want)
+{
+    char full[PDB_PATH_MAX * 2], hex[PHD_SHA256_HEX_LEN + 1];
+    int fd, same = 0;
+
+    if (pdb_full_path(root, path, full, sizeof(full)) != 0)
+        return 0;
+    fd = open(full, O_RDONLY | O_CLOEXEC);
+    if (fd < 0)
+        return 0;
+    same = phd_pin_fd_is_elf(fd) == 1 && phd_pin_fd_digest_file(fd, hex) == 0 && !strcmp(hex, want);
+    close(fd);
+    return same;
+}
+
 int pdb_pin(const char *store, const char *address, const char *where, const char *layout, char *why, size_t why_size)
 {
     char entry[PDB_PATH_MAX], pin[PHD_SHA256_HEX_LEN + 1];
@@ -918,7 +935,7 @@ static int files_check(const char *address, const layer_t *pinned, char *problem
                                                                              : "can't be read");
             verdict = err == ENOENT || err == EISDIR ? PDB_FILES_CHANGED : PDB_FILES_COULD_NOT_TEST;
         }
-        else if (strcmp(hex, want))
+        else if (strcmp(hex, want) && !recorded_whole(root, path, want))
         {
             say(problem, size, "%s differs from its pin", path);
             verdict = PDB_FILES_CHANGED;

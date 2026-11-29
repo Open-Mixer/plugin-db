@@ -1,5 +1,5 @@
 Name: plugin-db
-Version: 0.5.3
+Version: 0.5.4
 Release: 1%{?dist}
 License: GPL-3.0-or-later
 Summary: The plugin database: the pin, the address form, the store and the state
@@ -214,6 +214,22 @@ English source sentence.
 # END langpacks
 
 %changelog
+* Sun Nov 29 2026 Pau Aliagas <linuxnow@gmail.com> - 0.5.4-1
+- plugin-feature: the role groups cite the owner ruling, not a private issue
+- docs: the packages are built for Fedora 45 (x86_64, aarch64) and Debian
+  trixie (amd64, arm64)
+- ci: the add-openmixer steps read the wave's devel channel and its base
+- contract: plugin-feature.json in omx-contract's one formatting
+- ci: Debian trixie only, never bookworm
+- README: a file's digest is of the segments the loader maps, so a debug-
+  only change keeps the pin
+- pin.h: the digest of an ELF file is of its loaded segments, so a debug-
+  only rebuild keeps the pin
+- README: the two schemes are named in pin.h, as omx-layout/1 is
+- store: a pinned layer of before holds for the very file it was taken of
+- pin.h: the digest reads with lseek and read, so a consumer under strict
+  ISO C includes it
+
 * Fri Nov 27 2026 Pau Aliagas <linuxnow@gmail.com> - 0.5.3-1
 - The domain plugin-feature (0.2.0) names the role group each CLAP plugin
   feature and LV2 plugin class files under, PLUGIN_FEATURE_ROLES, as each

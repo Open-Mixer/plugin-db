@@ -38,7 +38,7 @@ from `plugin_db_tables.h`. `make test` holds that header to `data/` and that dom
 ## The one address form
 
 `<format>:<id>`, or `clap@<sha256>:<id>` when several files share one CLAP id. The format is a word of `PLUGIN_DB_ADDRESS_FORMATS` in the domain, `clap` or `lv2`; the id is
-the CLAP plugin's id or the LV2 plugin's URI; the sha256 is that of the `.clap` file. An LV2 address carries none: the
+the CLAP plugin's id or the LV2 plugin's URI; the sha256 is the `.clap` file's digest (below). An LV2 address carries none: the
 bundle rule makes one bundle the plugin. A path is never part of an address, so a session keeps its plugins on another machine: `clap:<path>#<id>` and `urn:clap:<id>`
 are not addresses.
 
@@ -56,6 +56,42 @@ preset bundle). Of the candidates, the one whose manifest gives the plugin the h
 highest `lv2:microVersion` wins, a version not stated counting as 0; of equal versions, the first in the search path,
 its directories in order and the bundles of one directory in byte order of their names. This is lilv's rule, so the
 host loads the bundle plugin-db pins; plugin-hostd took the first bundle in path order.
+
+## The digest of a file
+
+A pin holds one digest for every file of the plugin (`phd_pin_fd_digest`, `pin.h`), and a pin holds while every
+digest is the same: the pin keeps the plugin's qualification. The digest is of what the plugin IS when it runs, so a
+change that only the debugger sees (debug info, the build id, a `.gnu_debuglink` CRC) keeps the pin and the
+qualification (owner, 2026-11-28). Two schemes, named as `omx-layout/1` is (`PHD_PIN_FILE_SCHEME_ELF_LOAD`,
+`PHD_PIN_FILE_SCHEME_FILE` in `pin.h`); the scheme is the file's,
+decided by its first four bytes and never by its name:
+
+- **`elf-load/1`**, a file whose first four bytes are `0x7f 'E' 'L' 'F'` (a `.clap`, an LV2 binary): the SHA-256 of
+  the segments the loader maps, and of nothing else. The bytes hashed, in order:
+  1. the 11 bytes `elf-load/1\n`;
+  2. for each program header of type `PT_LOAD`, in the order of the program header table: its `p_vaddr`, `p_memsz`,
+     `p_filesz`, `p_flags` and `p_align`, each as 8 bytes little-endian whatever the file's byte order, then the
+     segment's `p_filesz` bytes of the file from `p_offset`, in which two ranges read as zero bytes: the ELF header's
+     `e_shoff`, `e_shentsize`, `e_shnum` and `e_shstrndx` (where the section headers are, which the loader never
+     reads, and which move when the debug info grows), and the descriptor of every `NT_GNU_BUILD_ID` note (name
+     `GNU`, type 3) of a `PT_NOTE` segment (a hash the linker takes over the whole output, the debug info included).
+
+  So the section headers, every section that is not loaded (`.debug_*`, `.symtab`, `.strtab`, `.comment`,
+  `.gnu_debuglink` and its CRC) and the build id never change the digest; a byte of code, of data, of the dynamic
+  table or of the ELF header otherwise, and a segment's address, size, permissions or alignment, do. A file that says
+  ELF and that the reader cannot walk has no digest (-1, so its pin refuses, as for a file that cannot be read): a
+  class other than 32 or 64 bits, a byte order other than LSB or MSB, an `e_phentsize` that is not the class's, `e_phnum`
+  `PN_XNUM` (0xffff), a program header table, a `PT_LOAD` or a `PT_NOTE` that lies outside the file, a note that
+  runs past its segment, or no `PT_LOAD` at all.
+- **`file/1`**, every other file (an LV2 `.ttl`, a preset): the SHA-256 of all its bytes.
+
+`phd_pin_fd_scheme` names the scheme of an open file; `phd_pin_fd_digest_file` is the `file/1` digest of ANY file, an
+ELF one included. Every digest recorded before the schemes (plugin-db 0.5.3 and earlier, plugin-hostd's pin store and
+pin files, the qualification store's `record_file`, a probe output) is a `file/1` digest of the whole file, an ELF
+file's too. A reader that holds such a digest for an ELF file compares it with `phd_pin_fd_digest_file` of the
+installed file: equal, the file is the one the digest was taken of and its `elf-load/1` digest replaces it (the
+store's own migration, never a new measurement); different, or the file is gone, the old digest is kept and named
+`file/1`, and it holds for that file and for no other.
 
 ## The store
 
