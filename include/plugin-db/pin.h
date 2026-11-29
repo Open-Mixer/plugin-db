@@ -120,8 +120,11 @@ static inline int phd_sha256_hex(const void *data, size_t size, char hex[PHD_SHA
 #define PHD_PIN_FILE_SCHEME_ELF_LOAD "elf-load/1" /**< of an ELF file: the segments the loader maps */
 #define PHD_PIN_FILE_SCHEME_FILE     "file/1"     /**< of every other file: all its bytes */
 
-/** the file/1 digest: the SHA-256 of everything an open descriptor holds, read from its start, whatever the file is;
- * 0, or -1 when it cannot be read. Every digest recorded before the schemes is this one. */
+/** @brief the file/1 digest: the SHA-256 of everything an open descriptor holds, read from its start, whatever the file
+ * is. Every digest recorded before the schemes is this one.
+ * @param fd the open file
+ * @param hex the digest, 64 lower-case hex digits and a NUL
+ * @return 0, or -1 when it cannot be read */
 static inline int phd_pin_fd_digest_file(int fd, char hex[PHD_SHA256_HEX_LEN + 1])
 {
     unsigned char buffer[65536];
@@ -144,8 +147,13 @@ static inline int phd_pin_fd_digest_file(int fd, char hex[PHD_SHA256_HEX_LEN + 1
     return phd_sha256_final(&c, hex);
 }
 
-/** `size` bytes at `offset`, all of them, or -1. lseek and read, which <unistd.h> declares under any C standard a
- * consumer compiles with (pread needs a feature macro) */
+/** @brief `size` bytes at `offset`, all of them: lseek and read, which <unistd.h> declares under any C standard a
+ * consumer compiles with (pread needs a feature macro)
+ * @param fd the open file
+ * @param to where the bytes go
+ * @param size how many bytes
+ * @param offset where in the file they start
+ * @return 0, or -1 when they cannot all be read */
 static inline int phd_pin_pread_all(int fd, void *to, size_t size, uint64_t offset)
 {
     unsigned char *at = (unsigned char *)to;
@@ -164,7 +172,11 @@ static inline int phd_pin_pread_all(int fd, void *to, size_t size, uint64_t offs
     return 0;
 }
 
-/** an unsigned field of `size` bytes (2, 4 or 8) at `p`, in the file's byte order (`msb`) */
+/** @brief an unsigned field of an ELF file
+ * @param p its bytes
+ * @param size its width: 2, 4 or 8 bytes
+ * @param msb 1 for a big-endian file, 0 for a little-endian one
+ * @return the field's value */
 static inline uint64_t phd_pin_elf_word(const unsigned char *p, int size, int msb)
 {
     uint64_t v = 0;
@@ -175,7 +187,9 @@ static inline uint64_t phd_pin_elf_word(const unsigned char *p, int size, int ms
     return v;
 }
 
-/** `v` fed to the digest `c` as 8 bytes, least significant first (the framing of elf-load/1) */
+/** @brief a number fed to a digest as 8 bytes, least significant first (the framing of elf-load/1)
+ * @param c the digest
+ * @param v the number */
 static inline void phd_pin_le64(phd_sha256_t *c, uint64_t v)
 {
     unsigned char b[8];
@@ -195,8 +209,10 @@ typedef struct PHD_PIN_ELF_RANGE_T {
     uint64_t to;   /**< the byte after the range: [from, to) of the file */
 } phd_pin_elf_range_t;
 
-/** 1 when the open file is an ELF file (its first four bytes 0x7f 'E' 'L' 'F'), 0 when it is not, -1 when it cannot be
- * read. A file shorter than four bytes is no ELF file. */
+/** @brief whether an open file is an ELF file (its first four bytes 0x7f 'E' 'L' 'F'); a file shorter than four bytes
+ * is no ELF file
+ * @param fd the open file
+ * @return 1 when it is, 0 when it is not, -1 when it cannot be read */
 static inline int phd_pin_fd_is_elf(int fd)
 {
     unsigned char magic[4];
@@ -212,8 +228,9 @@ static inline int phd_pin_fd_is_elf(int fd)
     return have == 4 && magic[0] == 0x7f && magic[1] == 'E' && magic[2] == 'L' && magic[3] == 'F';
 }
 
-/** the scheme of the digest phd_pin_fd_digest takes of the open file, PHD_PIN_FILE_SCHEME_ELF_LOAD or _FILE; NULL when it
- * cannot be read */
+/** @brief the scheme of the digest phd_pin_fd_digest takes of an open file
+ * @param fd the open file
+ * @return PHD_PIN_FILE_SCHEME_ELF_LOAD or PHD_PIN_FILE_SCHEME_FILE, or NULL when it cannot be read */
 static inline const char *phd_pin_fd_scheme(int fd)
 {
     int elf = phd_pin_fd_is_elf(fd);
@@ -221,7 +238,10 @@ static inline const char *phd_pin_fd_scheme(int fd)
     return elf < 0 ? NULL : elf ? PHD_PIN_FILE_SCHEME_ELF_LOAD : PHD_PIN_FILE_SCHEME_FILE;
 }
 
-/** the elf-load/1 digest of an open ELF file: 0, or -1 when it cannot be read or walked (README) */
+/** @brief the elf-load/1 digest of an open ELF file (README, The digest of a file)
+ * @param fd the open file
+ * @param hex the digest, 64 lower-case hex digits and a NUL
+ * @return 0, or -1 when it cannot be read or walked */
 static inline int phd_pin_fd_digest_elf(int fd, char hex[PHD_SHA256_HEX_LEN + 1])
 {
     unsigned char eh[64], ph[56], buffer[65536];
