@@ -27,7 +27,7 @@ Depends: libssl-dev, libomx-domain-dev, plugin-db-contract (= ${source:Version})
 Description: plugin database: headers, static library and pkg-config file
  <plugin-db/pin.h>, header-only, on libc and libcrypto: the SHA-256 of a file,
  the omx-layout/1 fingerprint of a parameter layout, the words a pin is written
- with and the rules of what is a pin's. <plugin-db/db.h> and libplugin-db.a:
+ with and the rules of what is a pin's. <plugin-db/api.h> and libplugin-db.a:
  the address form, the file collection with the LV2 bundle rule, the store of
  layers and the state function. With the pkg-config file plugin-db.
  .

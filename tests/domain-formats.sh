@@ -54,14 +54,14 @@ done
 [ "$(printf '%s\n' "$words" | wc -l)" -eq 2 ] || bad "PLUGIN_DB_ADDRESS_FORMATS is not exactly clap and lv2: $words"
 
 # no vocabulary render of the item, and no second header: C reads the codes header of the domain
-! grep -q "ADDRESS_FORMATS" include/plugin-db/plugin_db_vocabulary.h || bad "plugin_db_vocabulary.h still renders the formats"
+! grep -q "ADDRESS_FORMATS" include/plugin-db/vocabulary.h || bad "plugin_db_vocabulary.h still renders the formats"
 ! grep -rq "PDB_ADDRESS_FORMATS\|OMX_PLUGIN_DB_ADDRESS_FORMATS_INIT" src include tests/*.c || bad "an old name of the formats is still used"
-test -f include/plugin-db/plugin_db_codes.h || bad "no codes header of the domain"
-n=$(grep "^#define OMX_" include/plugin-db/plugin_db_codes.h | grep -vc "_CODES_H$")
-[ "$(grep -c "^#define OMX_PLUGIN_DB_ADDRESS_FORMATS_" include/plugin-db/plugin_db_codes.h)" -eq "$n" ] && [ "$n" -gt 0 ] || bad "the codes header holds more than the x-c-codes item"
+test -f include/plugin-db/codes.h || bad "no codes header of the domain"
+n=$(grep "^#define OMX_" include/plugin-db/codes.h | grep -vc "_CODES_H$")
+[ "$(grep -c "^#define OMX_PLUGIN_DB_ADDRESS_FORMATS_" include/plugin-db/codes.h)" -eq "$n" ] && [ "$n" -gt 0 ] || bad "the codes header holds more than the x-c-codes item"
 $MAKE --no-print-directory check-codes >/dev/null || bad "check-codes is red on a clean tree"
 fresh
-sed -i 's/ADDRESS_FORMATS_LV2 1u/ADDRESS_FORMATS_LV2 7u/' "$tmp/t/include/plugin-db/plugin_db_codes.h"
+sed -i 's/ADDRESS_FORMATS_LV2 1u/ADDRESS_FORMATS_LV2 7u/' "$tmp/t/include/plugin-db/codes.h"
 if $MAKE --no-print-directory -C "$tmp/t" check-codes >/dev/null 2>&1; then bad "a codes header changed by hand stays green"; fi
 fresh
 sed -i 's/"const": "lv2"/"const": "lv3"/' "$tmp/t/contract.d/plugin-db/plugin-db.json"

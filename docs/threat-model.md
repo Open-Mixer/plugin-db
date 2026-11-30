@@ -32,7 +32,7 @@ makes no real-time claim. Its users, as the README names them, are plugin hosts,
 | Layer body on standard input (`put`) | `read_stdin()` in `src/cli.c`, then `pdb_json_parse()` | the caller, e.g. a judgement writer | untrusted |
 | Command-line arguments: address, `--file`, `--lv2-path`, `--layout`, `--store`, facts of here | `src/cli.c`, `pdb_address_parse()` in `src/address.c` | local user | trusted (caller's own) |
 | Environment: `LV2_PATH`, `PLUGIN_DB_STORE`, `XDG_STATE_HOME`, `HOME` | `pdb_lv2_search()`, `pdb_store_default()` | local user | trusted (caller's own) |
-| `data/*.json`, rendered into `include/plugin-db/plugin_db_tables.h` and `ts/src/vocabulary.ts` at build time | `tools/render-db.py`, `tools/render-ts.py` | maintainer, packager | trusted |
+| `data/*.json`, rendered into `include/plugin-db/tables.h` and `ts/src/vocabulary.ts` at build time | `tools/render-db.py`, `tools/render-ts.py` | maintainer, packager | trusted |
 | Layers and file findings given to the TypeScript reader | `read()` in `ts/src/reader.ts` | the console process that parsed them from the store | untrusted content, trusted caller |
 
 ## Trust boundary

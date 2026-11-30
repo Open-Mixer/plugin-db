@@ -16,7 +16,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#include <plugin-db/db.h>
+#include <plugin-db/api.h>
 
 #include "collect.h"
 #include "json.h"

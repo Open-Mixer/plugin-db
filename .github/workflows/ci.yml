@@ -85,7 +85,7 @@ jobs:
           if command -v dnf >/dev/null; then dnf -y install plugin-hostd-protocol-devel plugin-hostd-protocol-contract
           else apt-get -y install --no-install-recommends libplugin-hostd-protocol-dev plugin-hostd-protocol-contract
           fi
-      # the format words are read from the domain plugin-db through libomx-domain: its header, pkg-config file and the omx-domain command
+      # the format words are read from the domain plugin-db through omx-contract-domain: its header, pkg-config file and the omx-domain command
       - name: libomx-domain's headers
         run: |
           if command -v dnf >/dev/null; then dnf -y install libomx-domain-devel

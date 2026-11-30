@@ -10,7 +10,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#include <plugin-db/db.h>
+#include <plugin-db/api.h>
 
 static int g_fail;
 static char g_tmp[1024];

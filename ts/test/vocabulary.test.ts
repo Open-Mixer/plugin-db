@@ -58,7 +58,7 @@ test("every word a menu says has its Catalan in catalogs/ca.json under <ITEM>.<w
 });
 
 test("every word a menu says has its source sentence in the C vocabulary header too, and no translation", () => {
-  const h = readFileSync(new URL("../../include/plugin-db/plugin_db_vocabulary.h", import.meta.url), "utf8");
+  const h = readFileSync(new URL("../../include/plugin-db/vocabulary.h", import.meta.url), "utf8");
   for (const item of SAID) {
     for (const n of titles(item)) {
       const m = `OMX_${item}_${snake(n)}_TEXT_EN`;

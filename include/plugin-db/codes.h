@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Pau Aliagas <linuxnow@gmail.com>
-#ifndef OMX_PLUGIN_DB_CODES_H
-#define OMX_PLUGIN_DB_CODES_H
+#ifndef PLUGIN_DB_CODES_H
+#define PLUGIN_DB_CODES_H
 /*
  * GENERATED: DO NOT EDIT BY HAND.
  * Produced by `omx-contract render --target c --package plugin-db` from the domain plugin-db: the codes of its items marked
@@ -14,4 +14,4 @@
 #define OMX_PLUGIN_DB_ADDRESS_FORMATS_LV2 1u
 #define OMX_PLUGIN_DB_ADDRESS_FORMATS_COUNT 2u
 
-#endif /* OMX_PLUGIN_DB_CODES_H */
+#endif /* PLUGIN_DB_CODES_H */
