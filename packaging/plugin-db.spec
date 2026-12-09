@@ -1,6 +1,6 @@
 Name: plugin-db
 Version: 0.5.4
-Release: 1%{?dist}
+Release: %{?omx_build}%{!?omx_build:1}%{?dist}
 License: GPL-3.0-or-later
 Summary: The plugin database: the pin, the address form, the store and the state
 URL: https://github.com/Open-Mixer/plugin-db
