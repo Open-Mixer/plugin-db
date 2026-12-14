@@ -303,7 +303,7 @@ check-codes render-codes:
 	python3 tools/one-source.py data contract.d
 	$(OMX_CONTRACT) fmt --check --contract-dir contract.d
 	$(OMX_CONTRACT) validate --contract-dir contract.d
-	$(OMX_CONTRACT) render --target c --package plugin-db --contract-dir contract.d --out include/plugin-db $(if $(filter check-codes,$@),--check)
+	$(OMX_CONTRACT) render --target c --package plugin-db --contract-dir contract.d --out include $(if $(filter check-codes,$@),--check)
 
 # the domain installed, opened by the loader (omx-domain), the codes header, the start-up read and its refusals
 test-domain: $(BIN) $(BUILD)/formats_test
@@ -315,7 +315,7 @@ test-domain: $(BIN) $(BUILD)/formats_test
 # domain document, contract.d/plugin-db/plugin-db.json, as it is in plugin-hostd-protocol's copy of the header
 render-words check-rendered:
 	@command -v $(firstword $(OMX_CONTRACT)) >/dev/null || { echo "$@: no $(OMX_CONTRACT) command: install omx-contract" >&2; exit 1; }
-	$(OMX_CONTRACT) render --target c --package $(NAME) --contract-dir contract.d --with-domain contract.d/plugin-db --out include/plugin-db \
+	$(OMX_CONTRACT) render --target c --package $(NAME) --contract-dir contract.d --with-domain contract.d/plugin-db --out include \
 	  $(if $(filter check-rendered,$@),--check)
 
 # ---------------------------------------------------------------------------------------------------------------------
