@@ -1,5 +1,5 @@
 Name: plugin-db
-Version: 0.5.4
+Version: 0.6.0
 Release: %{?omx_build}%{!?omx_build:1}%{?dist}
 License: GPL-3.0-or-later
 Summary: The plugin database: the pin, the address form, the store and the state
@@ -214,6 +214,13 @@ English source sentence.
 # END langpacks
 
 %changelog
+* Mon Dec 14 2026 Pau Aliagas <linuxnow@gmail.com> - 0.6.0-1
+- The naming standard: plugin-db's headers say only what they hold,
+  <plugin-db/api.h> (was db.h), codes.h, constants.h, tables.h and vocabulary.h
+  beside pin.h, each guarded by its path, and the domain loader is
+  libomx-contract-domain: an incompatible change, every consumer changes its
+  include lines.
+
 * Sun Nov 29 2026 Pau Aliagas <linuxnow@gmail.com> - 0.5.4-1
 - plugin-feature: the role groups cite the owner ruling, not a private issue
 - docs: the packages are built for Fedora 45 (x86_64, aarch64) and Debian
