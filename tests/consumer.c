@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-#include <plugin-db/db.h>
+#include <plugin-db/api.h>
 
 int main(int argc, char **argv)
 {

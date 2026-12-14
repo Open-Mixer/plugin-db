@@ -88,7 +88,7 @@
           {
             "const": "reference",
             "title": "reference",
-            "description": "a record from a reference machine, installed by plugin-db-qualification, read only",
+            "description": "a record from a reference machine, installed by plugin-qualification-db, read only",
             "x-code": 5
           },
           {
@@ -663,7 +663,7 @@
   "x-render": {
     "c": [
       {
-        "header": "plugin_db_constants.h",
+        "header": "constants.h",
         "guard": "PLUGIN_DB_CONSTANTS_H",
         "project": "plugin-db",
         "banner": [

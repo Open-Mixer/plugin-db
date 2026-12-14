@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <plugin-db/db.h>
+#include <plugin-db/api.h>
 
 /* 0, or -1 with the list as it was when memory runs out */
 static inline int pdb_names_add(pdb_names_t *names, const char *name)

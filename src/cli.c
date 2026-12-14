@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <plugin-db/db.h>
+#include <plugin-db/api.h>
 
 static const char *const g_files[] = OMX_PLUGIN_DB_FILES_INIT;
 static const char *const g_layout[] = OMX_PLUGIN_DB_LAYOUT_INIT;

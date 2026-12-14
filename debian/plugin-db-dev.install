@@ -1,3 +1,7 @@
-usr/include/plugin-db
+usr/include/plugin-db/api.h
+usr/include/plugin-db/codes.h
+usr/include/plugin-db/constants.h
+usr/include/plugin-db/tables.h
+usr/include/plugin-db/vocabulary.h
 usr/lib/*/libplugin-db.a
 usr/lib/*/pkgconfig/plugin-db.pc

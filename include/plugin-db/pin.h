@@ -25,7 +25,7 @@
  * on libc and libcrypto. A host fills the neutral records below from its own standard interface (CLAP params, LV2
  * control ports) and calls the digest; nothing else writes these bytes. A change to the serialisation is a new scheme,
  * never an edit of this one. Nothing here opens or loads a plugin: that is the host's. The words are the domain plugin-db's,
- * rendered in plugin_db_vocabulary.h.
+ * rendered in vocabulary.h.
  *
  * omx-layout/1, UTF-8, one '\n' after every line:
  *   line 1: "omx-layout/1 clap" or "omx-layout/1 lv2"
@@ -48,8 +48,8 @@
 
 #include <openssl/evp.h>
 
-#include <plugin-db/plugin_db_constants.h>
-#include <plugin-db/plugin_db_tables.h> /* and through it plugin_db_vocabulary.h */
+#include <plugin-db/constants.h>
+#include <plugin-db/tables.h> /* and through it vocabulary.h */
 
 #define PHD_PIN_LAYOUT_SCHEME "omx-layout/1"
 #define PHD_PIN_LAYOUT_CLAP   OMX_PLUGIN_DB_PIN_LAYOUT_FORMATS_CLAP

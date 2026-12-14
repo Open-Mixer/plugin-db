@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright (C) 2026 Pau Aliagas <linuxnow@gmail.com> */
-/* The only source that includes plugin-hostd/protocol.h; it includes no header of plugin-db (see pinpath.h). */
+/* The only source that includes plugin-hostd-protocol/surface.h; it includes no header of plugin-db (see pinpath.h). */
 
-#include <plugin-hostd/protocol.h>
+#include <plugin-hostd-protocol/surface.h>
 
 #include "pinpath.h"
 

@@ -8,7 +8,7 @@ PROJECT_BRIEF          = "The plugin database: the store, its reader and its voc
 OUTPUT_DIRECTORY       = build/doxygen
 INPUT                  = include/plugin-db
 # rendered from the domain plugin-db and data/ (omx-contract render, tools/render-db.py) and documented there
-EXCLUDE                = include/plugin-db/plugin_db_codes.h include/plugin-db/plugin_db_tables.h
+EXCLUDE                = include/plugin-db/codes.h include/plugin-db/tables.h
 FILE_PATTERNS          = *.h
 RECURSIVE              = NO
 OPTIMIZE_OUTPUT_FOR_C  = YES
