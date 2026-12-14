@@ -45,7 +45,7 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_instance.c"
+                "omx-clap:lv2/core/lv2_instance.c"
               ],
               "deprecated": true
             }
@@ -59,7 +59,7 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -83,7 +83,7 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -107,7 +107,7 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -120,7 +120,7 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -144,7 +144,7 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -168,7 +168,7 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_instance.c"
+                "omx-clap:lv2/core/lv2_instance.c"
               ]
             }
           },
@@ -181,9 +181,9 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core.h",
-                "omx-clap-core:include/omx-clap/lv2.h"
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core.h",
+                "omx-clap:include/omx-clap/lv2.h"
               ]
             }
           },
@@ -219,8 +219,8 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "plugin-qualify:tools/benchmark.py"
+                "omx-clap:lv2/core/lv2_world.c",
+                "plugin-qualification:tools/benchmark.py"
               ]
             }
           },
@@ -244,9 +244,9 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core.h",
-                "omx-clap-core:include/omx-clap/lv2.h"
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core.h",
+                "omx-clap:include/omx-clap/lv2.h"
               ]
             }
           },
@@ -281,7 +281,7 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_instance.c"
+                "omx-clap:lv2/core/lv2_instance.c"
               ]
             }
           },
@@ -305,8 +305,8 @@
               "kind": "specification",
               "status": "used",
               "by": [
-                "plugin-qualify:tools/scan.py",
-                "plugin-qualify:tools/benchmark.py"
+                "plugin-qualification:tools/scan.py",
+                "plugin-qualification:tools/benchmark.py"
               ]
             }
           },
@@ -341,7 +341,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c"
+                "omx-clap:lv2/core/lv2_world.c"
               ]
             }
           },
@@ -398,8 +398,8 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           }
@@ -422,9 +422,9 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h",
-                "plugin-qualify:src/host-profiles.ts",
-                "plugin-qualify:native/lv2-measure-options.h"
+                "omx-clap:lv2/core/omx_lv2_features.h",
+                "plugin-qualification:src/host-profiles.ts",
+                "plugin-qualification:native/lv2-measure-options.h"
               ]
             }
           },
@@ -437,9 +437,9 @@
               "kind": "specification",
               "status": "used",
               "by": [
-                "plugin-qualify:tools/benchmark.py",
-                "plugin-qualify:src/hosting-suitability.ts",
-                "plugin-qualify:src/host-profiles.ts"
+                "plugin-qualification:tools/benchmark.py",
+                "plugin-qualification:src/hosting-suitability.ts",
+                "plugin-qualification:src/host-profiles.ts"
               ]
             }
           },
@@ -463,8 +463,8 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h",
-                "plugin-qualify:src/hosting-suitability.ts"
+                "omx-clap:lv2/core/omx_lv2_features.h",
+                "plugin-qualification:src/hosting-suitability.ts"
               ]
             }
           },
@@ -477,9 +477,9 @@
               "kind": "option",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h",
-                "plugin-qualify:tools/lv2-measure.mjs",
-                "plugin-qualify:native/lv2-measure-options.c"
+                "omx-clap:lv2/core/omx_lv2_features.h",
+                "plugin-qualification:tools/lv2-measure.mjs",
+                "plugin-qualification:native/lv2-measure-options.c"
               ]
             }
           },
@@ -492,9 +492,9 @@
               "kind": "option",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h",
-                "plugin-qualify:tools/lv2-measure.mjs",
-                "plugin-qualify:native/lv2-measure-options.c"
+                "omx-clap:lv2/core/omx_lv2_features.h",
+                "plugin-qualification:tools/lv2-measure.mjs",
+                "plugin-qualification:native/lv2-measure-options.c"
               ]
             }
           },
@@ -507,9 +507,9 @@
               "kind": "option",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h",
-                "plugin-qualify:tools/lv2-measure.mjs",
-                "plugin-qualify:native/lv2-measure-options.c"
+                "omx-clap:lv2/core/omx_lv2_features.h",
+                "plugin-qualification:tools/lv2-measure.mjs",
+                "plugin-qualification:native/lv2-measure-options.c"
               ]
             }
           },
@@ -522,8 +522,8 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h",
-                "plugin-qualify:src/hosting-suitability.ts"
+                "omx-clap:lv2/core/omx_lv2_features.h",
+                "plugin-qualification:src/hosting-suitability.ts"
               ]
             }
           },
@@ -626,8 +626,8 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h",
-                "omx-clap-core:lv2/clap/lv2_clap.c"
+                "omx-clap:lv2/core/lv2_core.h",
+                "omx-clap:lv2/clap/lv2_clap.c"
               ],
               "word": "ports.kind cv"
             }
@@ -943,7 +943,7 @@
               "kind": "plugin-class",
               "status": "used",
               "by": [
-                "plugin-qualify:tools/benchmark.py"
+                "plugin-qualification:tools/benchmark.py"
               ],
               "word": "features instrument"
             }
@@ -1092,8 +1092,8 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core.h",
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core.h",
                 "openmixer:console"
               ]
             }
@@ -1314,8 +1314,8 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -1368,7 +1368,7 @@
               "kind": "specification",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_world.c",
                 "omx-plugins:tools/port-groups-probe.c",
                 "omx-plugins:tools/modgui-gen.mjs"
               ]
@@ -1383,8 +1383,8 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core.h",
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core.h",
                 "omx-plugins:tools/gen.mjs"
               ],
               "word": "travel.default"
@@ -1426,8 +1426,8 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:src/effects.c",
-                "omx-clap-core:lv2/core/lv2_core.h",
+                "omx-clap:src/effects.c",
+                "omx-clap:lv2/core/lv2_core.h",
                 "omx-plugins:tools/gen.mjs"
               ],
               "word": "meaning enabled"
@@ -1497,7 +1497,7 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_instance.c"
+                "omx-clap:lv2/core/lv2_instance.c"
               ]
             }
           },
@@ -1553,8 +1553,8 @@
               "kind": "port-property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/clap/lv2_clap.c",
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/clap/lv2_clap.c",
                 "omx-plugins:tools/gen.mjs"
               ],
               "word": "role sidechain"
@@ -1585,7 +1585,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h",
+                "omx-clap:lv2/core/lv2_core.h",
                 "omx-plugins:tools/gen.mjs",
                 "omx-plugins:plugins/omx-tremolo/generated/omx-tremolo.lv2/omx-tremolo.ttl"
               ],
@@ -1616,8 +1616,8 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core.h",
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core.h",
                 "omx-plugins:tools/gen.mjs"
               ],
               "word": "travel.min"
@@ -1647,8 +1647,8 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h",
-                "omx-clap-core:lv2/clap/lv2_clap.c",
+                "omx-clap:lv2/core/lv2_core.h",
+                "omx-clap:lv2/clap/lv2_clap.c",
                 "omx-plugins:tools/modgui-terms.ttl"
               ],
               "word": "name"
@@ -1751,9 +1751,9 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core.h",
-                "plugin-qualify:native/lv2-measure.c"
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core.h",
+                "plugin-qualification:native/lv2-measure.c"
               ],
               "word": "needs.extensions.required"
             }
@@ -1805,9 +1805,9 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:src/effects.c",
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:src/effects.c",
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core.h"
               ],
               "word": "id"
             }
@@ -1847,7 +1847,7 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "plugin-qualify:src/hosting-suitability.ts"
+                "plugin-qualification:src/hosting-suitability.ts"
               ]
             }
           }
@@ -1913,7 +1913,7 @@
               "kind": "class",
               "status": "out-of-scope",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c"
+                "omx-clap:lv2/core/lv2_world.c"
               ],
               "ruling": "LV2 deprecates the event extension (owl:deprecated on http://lv2plug.in/ns/ext/event); a consumer that reads it does so to refuse it."
             }
@@ -1949,7 +1949,7 @@
               "kind": "specification",
               "status": "out-of-scope",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c"
+                "omx-clap:lv2/core/lv2_world.c"
               ],
               "ruling": "LV2 deprecates the event extension (owl:deprecated on http://lv2plug.in/ns/ext/event); a consumer that reads it does so to refuse it.",
               "deprecated": true
@@ -2041,7 +2041,7 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "plugin-qualify:src/hosting-suitability.ts"
+                "plugin-qualification:src/hosting-suitability.ts"
               ]
             }
           }
@@ -2075,7 +2075,7 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h"
+                "omx-clap:lv2/core/omx_lv2_features.h"
               ]
             }
           },
@@ -2088,7 +2088,7 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h"
+                "omx-clap:lv2/core/omx_lv2_features.h"
               ]
             }
           },
@@ -2101,7 +2101,7 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h"
+                "omx-clap:lv2/core/omx_lv2_features.h"
               ]
             }
           },
@@ -2114,7 +2114,7 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h"
+                "omx-clap:lv2/core/omx_lv2_features.h"
               ]
             }
           },
@@ -2127,9 +2127,9 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h",
-                "omx-clap-core:lv2/core/lv2_instance.c",
-                "omx-clap-core:lv2/core/lv2_features.c"
+                "omx-clap:lv2/core/omx_lv2_features.h",
+                "omx-clap:lv2/core/lv2_instance.c",
+                "omx-clap:lv2/core/lv2_features.c"
               ]
             }
           },
@@ -2142,7 +2142,7 @@
               "kind": "specification",
               "status": "used",
               "by": [
-                "plugin-qualify:src/host-profiles.ts"
+                "plugin-qualification:src/host-profiles.ts"
               ]
             }
           }
@@ -2264,9 +2264,9 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core.h",
-                "omx-clap-core:lv2/clap/lv2_clap.c"
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core.h",
+                "omx-clap:lv2/clap/lv2_clap.c"
               ],
               "word": "ports.kind midi"
             }
@@ -2522,8 +2522,8 @@
               "kind": "specification",
               "status": "used",
               "by": [
-                "plugin-qualify:tools/scan.py",
-                "plugin-qualify:tools/benchmark.py"
+                "plugin-qualification:tools/scan.py",
+                "plugin-qualification:tools/benchmark.py"
               ]
             }
           },
@@ -2732,9 +2732,9 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h",
-                "omx-clap-core:lv2/core/lv2_instance.c",
-                "omx-clap-core:lv2/core/lv2_core_internal.h"
+                "omx-clap:lv2/core/omx_lv2_features.h",
+                "omx-clap:lv2/core/lv2_instance.c",
+                "omx-clap:lv2/core/lv2_core_internal.h"
               ]
             }
           },
@@ -2747,8 +2747,8 @@
               "kind": "specification",
               "status": "used",
               "by": [
-                "plugin-qualify:tools/benchmark.py",
-                "plugin-qualify:src/host-profiles.ts"
+                "plugin-qualification:tools/benchmark.py",
+                "plugin-qualification:src/host-profiles.ts"
               ]
             }
           },
@@ -2982,7 +2982,7 @@
               "kind": "specification",
               "status": "used",
               "by": [
-                "plugin-qualify:tools/benchmark.py"
+                "plugin-qualification:tools/benchmark.py"
               ]
             }
           },
@@ -3048,7 +3048,7 @@
               "kind": "parameter",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h"
+                "omx-clap:lv2/core/omx_lv2_features.h"
               ]
             }
           },
@@ -3198,8 +3198,8 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -3234,9 +3234,9 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_instance.c",
-                "omx-clap-core:lv2/core/lv2_core.h",
-                "omx-clap-core:include/omx-clap/lv2.h"
+                "omx-clap:lv2/core/lv2_instance.c",
+                "omx-clap:lv2/core/lv2_core.h",
+                "omx-clap:include/omx-clap/lv2.h"
               ]
             }
           },
@@ -3271,9 +3271,9 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_instance.c",
-                "omx-clap-core:lv2/core/lv2_core.h",
-                "omx-clap-core:include/omx-clap/lv2.h"
+                "omx-clap:lv2/core/lv2_instance.c",
+                "omx-clap:lv2/core/lv2_core.h",
+                "omx-clap:include/omx-clap/lv2.h"
               ]
             }
           },
@@ -3308,7 +3308,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_instance.c"
+                "omx-clap:lv2/core/lv2_instance.c"
               ]
             }
           },
@@ -3343,7 +3343,7 @@
               "kind": "specification",
               "status": "used",
               "by": [
-                "plugin-qualify:tools/scan.py"
+                "plugin-qualification:tools/scan.py"
               ]
             }
           },
@@ -3356,7 +3356,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_instance.c"
+                "omx-clap:lv2/core/lv2_instance.c"
               ]
             }
           },
@@ -3424,7 +3424,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_instance.c"
+                "omx-clap:lv2/core/lv2_instance.c"
               ]
             }
           },
@@ -3448,9 +3448,9 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core.h",
-                "omx-clap-core:include/omx-clap/lv2.h"
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core.h",
+                "omx-clap:include/omx-clap/lv2.h"
               ]
             }
           }
@@ -3978,7 +3978,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_world.c",
                 "omx-plugins:tools/port-groups-probe.c",
                 "omx-plugins:tools/gen.mjs"
               ],
@@ -4049,7 +4049,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c"
+                "omx-clap:lv2/core/lv2_world.c"
               ]
             }
           },
@@ -4143,7 +4143,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c"
+                "omx-clap:lv2/core/lv2_world.c"
               ],
               "word": "role sidechain"
             }
@@ -4390,8 +4390,8 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h",
-                "plugin-qualify:tools/lv2_presets.py"
+                "omx-clap:lv2/core/lv2_core.h",
+                "plugin-qualification:tools/lv2_presets.py"
               ]
             }
           },
@@ -4428,7 +4428,7 @@
               "kind": "specification",
               "status": "used",
               "by": [
-                "plugin-qualify:tools/lv2_presets.py"
+                "plugin-qualification:tools/lv2_presets.py"
               ]
             }
           },
@@ -4473,9 +4473,9 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_instance.c",
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_instance.c",
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -4553,7 +4553,7 @@
               "kind": "extension-data",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core_internal.h"
+                "omx-clap:lv2/core/lv2_core_internal.h"
               ]
             }
           },
@@ -4566,9 +4566,9 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h",
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_core_internal.h"
+                "omx-clap:lv2/core/omx_lv2_features.h",
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_core_internal.h"
               ]
             }
           },
@@ -4581,9 +4581,9 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "omx-clap-core:src/effects.c",
-                "omx-clap-core:lv2/core/lv2_instance.c",
-                "omx-clap-core:lv2/core/lv2_features.c"
+                "omx-clap:src/effects.c",
+                "omx-clap:lv2/core/lv2_instance.c",
+                "omx-clap:lv2/core/lv2_features.c"
               ]
             }
           },
@@ -4607,7 +4607,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "plugin-qualify:tools/lv2_presets.py"
+                "plugin-qualification:tools/lv2_presets.py"
               ]
             }
           },
@@ -4620,8 +4620,8 @@
               "kind": "specification",
               "status": "used",
               "by": [
-                "plugin-qualify:tools/lv2_presets.py",
-                "plugin-qualify:src/host-profiles.ts"
+                "plugin-qualification:tools/lv2_presets.py",
+                "plugin-qualification:src/host-profiles.ts"
               ]
             }
           },
@@ -4655,9 +4655,9 @@
               "kind": "class",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_world.c",
-                "omx-clap-core:lv2/core/lv2_instance.c",
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_world.c",
+                "omx-clap:lv2/core/lv2_instance.c",
+                "omx-clap:lv2/core/lv2_core.h"
               ],
               "word": "needs.transport"
             }
@@ -4693,7 +4693,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -4706,7 +4706,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -4730,7 +4730,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -4743,7 +4743,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -4756,7 +4756,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_core.h"
               ],
               "word": "needs.tempo"
             }
@@ -4770,8 +4770,8 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_instance.c",
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_instance.c",
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -4806,7 +4806,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/lv2_core.h"
+                "omx-clap:lv2/core/lv2_core.h"
               ]
             }
           },
@@ -5006,7 +5006,7 @@
               "kind": "feature",
               "status": "out-of-scope",
               "by": [
-                "plugin-qualify:src/hosting-suitability.ts"
+                "plugin-qualification:src/hosting-suitability.ts"
               ],
               "ruling": "The console draws every panel: no plugin UI runs in the console (GUI ruling 2026-10-19; native windows only in the standalone omx-clap-host, FreeMixer/omx-clap#180)."
             }
@@ -5209,7 +5209,7 @@
               "kind": "specification",
               "status": "out-of-scope",
               "by": [
-                "plugin-qualify:src/hosting-suitability.ts"
+                "plugin-qualification:src/hosting-suitability.ts"
               ],
               "ruling": "The console draws every panel: no plugin UI runs in the console (GUI ruling 2026-10-19; native windows only in the standalone omx-clap-host, FreeMixer/omx-clap#180)."
             }
@@ -5357,7 +5357,7 @@
               "kind": "property",
               "status": "used",
               "by": [
-                "omx-clap-core:src/param_contract.h"
+                "omx-clap:src/param_contract.h"
               ]
             }
           },
@@ -5745,9 +5745,9 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h",
-                "omx-clap-core:lv2/core/lv2_instance.c",
-                "omx-clap-core:lv2/core/lv2_features.c"
+                "omx-clap:lv2/core/omx_lv2_features.h",
+                "omx-clap:lv2/core/lv2_instance.c",
+                "omx-clap:lv2/core/lv2_features.c"
               ]
             }
           },
@@ -5760,9 +5760,9 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h",
-                "omx-clap-core:lv2/core/lv2_instance.c",
-                "omx-clap-core:lv2/core/lv2_features.c"
+                "omx-clap:lv2/core/omx_lv2_features.h",
+                "omx-clap:lv2/core/lv2_instance.c",
+                "omx-clap:lv2/core/lv2_features.c"
               ]
             }
           },
@@ -5775,8 +5775,8 @@
               "kind": "specification",
               "status": "used",
               "by": [
-                "plugin-qualify:tools/benchmark.py",
-                "plugin-qualify:src/host-profiles.ts"
+                "plugin-qualification:tools/benchmark.py",
+                "plugin-qualification:src/host-profiles.ts"
               ]
             }
           }
@@ -5800,7 +5800,7 @@
               "status": "used",
               "by": [
                 "openmixer:console",
-                "plugin-qualify:native/lv2-host-probe.c"
+                "plugin-qualification:native/lv2-host-probe.c"
               ]
             }
           },
@@ -5813,7 +5813,7 @@
               "kind": "feature",
               "status": "used",
               "by": [
-                "omx-clap-core:lv2/core/omx_lv2_features.h",
+                "omx-clap:lv2/core/omx_lv2_features.h",
                 "openmixer:console"
               ]
             }
@@ -5828,7 +5828,7 @@
               "status": "used",
               "by": [
                 "openmixer:console",
-                "plugin-qualify:tools/benchmark.py"
+                "plugin-qualification:tools/benchmark.py"
               ]
             }
           }
