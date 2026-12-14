@@ -5,7 +5,7 @@
 PIN_POOLS, installed by plugin-hostd-protocol-contract 0.8.0); plugin-db reads them there (sorting pass, V12).
 
 The readers are the validators phd_pin_verdict_valid and phd_pin_pool_valid of include/plugin-db/pin.h (through
-plugin_db_tables.h, which tools/render-db.py writes), the Python twin's pin_verdicts and pin_pools (tools/render-py.py) and
+tables.h, which tools/render-db.py writes), the Python twin's pin_verdicts and pin_pools (tools/render-py.py) and
 the TypeScript twin's pinVerdicts and pinPools (tools/render-ts.py).
 
 (a) golden: the validators accept the five words and refuse their neighbours, and the twins' words are the golden ones, as
@@ -72,7 +72,7 @@ def tree(tmp, name, edit=None):
 def render(t, domain, what):
     """run the three renders of the tree t against the domain directory; (ok, {name: output path})"""
     env = dict(os.environ, PIN_DOMAIN_DIR=domain)
-    outs = {"tables": os.path.join(t, "include", "plugin-db", "plugin_db_tables.h"), "py": os.path.join(t, "vocabulary.py"),
+    outs = {"tables": os.path.join(t, "include", "plugin-db", "tables.h"), "py": os.path.join(t, "vocabulary.py"),
             "ts": os.path.join(t, "vocabulary.ts")}
     for tool, out in (("render-db.py", outs["tables"]), ("render-py.py", outs["py"]), ("render-ts.py", outs["ts"])):
         r = subprocess.run([sys.executable, os.path.join(t, "tools", tool), os.path.join(t, "data"), out], capture_output=True, text=True, env=env)
@@ -121,7 +121,7 @@ def main():
         check(ok, "(a) the three renders run against the domain pin")
         check(probe(t, tmp, "as-is") == GOLDEN_PROBE, "(a) phd_pin_verdict_valid and phd_pin_pool_valid accept the five words and refuse their neighbours")
         check(twin_words(outs) == GOLD_TWINS, "(a) the twins' pin words are the golden ones, in their order")
-        for what, tool, out, committed in (("tables", "render-db.py", outs["tables"], "include/plugin-db/plugin_db_tables.h"),
+        for what, tool, out, committed in (("tables", "render-db.py", outs["tables"], "include/plugin-db/tables.h"),
                                            ("python", "render-py.py", outs["py"], "python/plugin_db/vocabulary.py"),
                                            ("typescript", "render-ts.py", outs["ts"], "ts/src/vocabulary.ts")):
             same = os.path.exists(out) and open(out).read() == open(os.path.join(ROOT, committed)).read()

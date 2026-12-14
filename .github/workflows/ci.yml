@@ -85,11 +85,11 @@ jobs:
           if command -v dnf >/dev/null; then dnf -y install plugin-hostd-protocol-devel plugin-hostd-protocol-contract
           else apt-get -y install --no-install-recommends libplugin-hostd-protocol-dev plugin-hostd-protocol-contract
           fi
-      # the format words are read from the domain plugin-db through libomx-domain: its header, pkg-config file and the omx-domain command
-      - name: libomx-domain's headers
+      # the format words are read from the domain plugin-db through omx-contract-domain: its header, pkg-config file and the omx-domain command
+      - name: libomx-contract-domain's headers
         run: |
-          if command -v dnf >/dev/null; then dnf -y install libomx-domain-devel
-          else apt-get -y install --no-install-recommends libomx-domain-dev
+          if command -v dnf >/dev/null; then dnf -y install libomx-contract-domain-devel
+          else apt-get -y install --no-install-recommends libomx-contract-domain-dev
           fi
       # text() reads the catalogs through omx-contract's reader, imported as omx_contract.catalog, which
       # python3-omx-contract ships (python3-plugin-db requires it). omx-contract-devel's pkg-config file names
@@ -135,8 +135,8 @@ jobs:
       # the twins' pin words are read from the contract directory omx-contract-devel's pkg-config file names
       - name: omx-contract's contract directory
         run: dnf -y install omx-contract-devel
-      - name: libomx-domain's headers
-        run: dnf -y install libomx-domain-devel
+      - name: libomx-contract-domain's headers
+        run: dnf -y install libomx-contract-domain-devel
       - name: Node is at or above the twin's floor (third-party, kept; no ceiling)
         run: node -e 'const [a,b]=process.versions.node.split(".").map(Number); if (a<22 || (a==22 && b<18)) { console.error("node " + process.version + " is below 22.18"); process.exit(1) }'
       - name: make test-twin
@@ -170,10 +170,10 @@ jobs:
           devel-base: ${{ ((startsWith(github.event_name, 'pull_request') && github.base_ref == 'devel') || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')) && vars.OMX_DEVEL_BASE || '' }}
       # a dedupe/all run builds on its siblings' dedupe/all (.github/wave-deps); @main until Open-Mixer/.github moves v1 past it
       - uses: Open-Mixer/.github/.github/actions/wave-deps@openmixer-v1
-      # libomx-domain-devel ships omx-domain, the loader's command (make test-domain opens the plugin-db domain with it), and
+      # libomx-contract-domain-devel ships omx-domain, the loader's command (make test-domain opens the plugin-db domain with it), and
       # the header the command and the tests build on; the installer's --domain mode, which names the installing package, comes with omx-contract-devel
       - name: omx-contract and the loader
-        run: dnf -y install omx-contract omx-contract-devel libomx-domain-devel plugin-hostd-protocol-devel plugin-hostd-protocol-contract
+        run: dnf -y install omx-contract omx-contract-devel libomx-contract-domain-devel plugin-hostd-protocol-devel plugin-hostd-protocol-contract
       # validate --installed reads every installed domain: plugin-hostd-protocol's verbs refer to omx-clap's HOST_REPLY_CODES,
       # and plugin-hostd-protocol-contract does not require omx-clap-contract
       - name: omx-clap's contract, which plugin-hostd-protocol's verbs refer to

@@ -2,7 +2,7 @@ Source: plugin-db
 Section: libdevel
 Priority: optional
 Maintainer: Pau Aliagas <linuxnow@gmail.com>
-Build-Depends: debhelper-compat (= 13), gcc, libc6-dev, libssl-dev, libplugin-hostd-protocol-dev, plugin-hostd-protocol-contract, libomx-contract-dev, libomx-domain-dev, python3-omx-contract, pkgconf, python3, dh-python
+Build-Depends: debhelper-compat (= 13), gcc, libc6-dev, libssl-dev, libplugin-hostd-protocol-dev, plugin-hostd-protocol-contract, libomx-contract-dev, libomx-contract-domain-dev, python3-omx-contract, pkgconf, python3, dh-python
 Standards-Version: 4.6.2
 Homepage: https://github.com/Open-Mixer/plugin-db
 Vcs-Git: https://github.com/Open-Mixer/plugin-db.git
@@ -23,11 +23,11 @@ Description: plugin database: pin, show and verify plugins
 
 Package: plugin-db-dev
 Architecture: any
-Depends: libssl-dev, libomx-domain-dev, plugin-db-contract (= ${source:Version}), ${misc:Depends}
+Depends: libssl-dev, libomx-contract-domain-dev, plugin-db-contract (= ${source:Version}), ${misc:Depends}
 Description: plugin database: headers, static library and pkg-config file
  <plugin-db/pin.h>, header-only, on libc and libcrypto: the SHA-256 of a file,
  the omx-layout/1 fingerprint of a parameter layout, the words a pin is written
- with and the rules of what is a pin's. <plugin-db/db.h> and libplugin-db.a:
+ with and the rules of what is a pin's. <plugin-db/api.h> and libplugin-db.a:
  the address form, the file collection with the LV2 bundle rule, the store of
  layers and the state function. With the pkg-config file plugin-db.
  .

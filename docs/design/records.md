@@ -49,7 +49,7 @@ answer `query --json` and the two twins must all give. They are the examples a r
 4. **The tier.** The record carries `tiers`; the reader takes the verdict word as the tier.
 5. **The probe output.** Its schema is plugin-hostd's (`protocol/probe-output.schema.json`, `formatVersion` 1.1);
    plugin-qualify keeps copies of its examples at 1.0, held to nothing.
-6. **The reference writer.** The domain plugin-db (`contract.d/plugin-db/plugin-db.json`) names `plugin-db-qualification` as the reference layer's writer; the
+6. **The reference writer.** The domain plugin-db (`contract.d/plugin-db/plugin-db.json`) names `plugin-qualification-db` as the reference layer's writer; the
    shipped records are `omx-qualification-records`.
 
 ## Open
@@ -75,7 +75,7 @@ from it:
    The answer stays words: a menu shows the sentence of the word the reader gives, from the catalog of its language,
    else the source sentence.
 2. **No judged layer is written.** plugin-qualify writes `plugin-qualify.qualification-record/1` files to its own
-   directory and packages them as `plugin-db-qualification-*`; it puts no judged or reference layer in the store.
+   directory and packages them as `plugin-qualification-db-*`; it puts no judged or reference layer in the store.
    On every machine the reader answers `unqualified` with `never-pinned` or `measurement-pending`. A record given to
    `put` as a judged layer is refused, which is right: the reader never parses a record.
 3. **What a conversion lacks.** With no `hostingEpoch` the record reads as a hosting change, and with no `rules` or
