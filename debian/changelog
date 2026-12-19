@@ -1,3 +1,10 @@
+plugin-db (0.6.1) unstable; urgency=medium
+
+  * The word goldens follow the renames, and the trixie test builds against
+    the served protocol debs; 0.6.0 was tagged before these fixes.
+
+ -- Pau Aliagas <linuxnow@gmail.com>  Sat, 19 Dec 2026 11:14:01 +0100
+
 plugin-db (0.6.0) unstable; urgency=medium
 
   * The naming standard: plugin-db's headers say only what they hold,

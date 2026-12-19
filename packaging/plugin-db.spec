@@ -1,5 +1,5 @@
 Name: plugin-db
-Version: 0.6.0
+Version: 0.6.1
 Release: %{?omx_build}%{!?omx_build:1}%{?dist}
 License: GPL-3.0-or-later
 Summary: The plugin database: the pin, the address form, the store and the state
@@ -214,6 +214,10 @@ English source sentence.
 # END langpacks
 
 %changelog
+* Sat Dec 19 2026 Pau Aliagas <linuxnow@gmail.com> - 0.6.1-1
+- The word goldens follow the renames, and the trixie test builds against
+  the served protocol debs; 0.6.0 was tagged before these fixes.
+
 * Mon Dec 14 2026 Pau Aliagas <linuxnow@gmail.com> - 0.6.0-1
 - The naming standard: plugin-db's headers say only what they hold,
   <plugin-db/api.h> (was db.h), codes.h, constants.h, tables.h and vocabulary.h

@@ -5,7 +5,8 @@
 
 (a) golden: tools/dbwords.py, the read every render of plugin-db makes (render-db, render-py, render-ts through
     tools/pinwords.py), gives the 16 items with the digest of tests/golden/plugin-db-words.digest, frozen from the pin, db and constants
-    files of data/ before the move, and each in the file it came from;
+    files of data/ before the move (the qualification store's package named by its standard name, plugin-qualification-db),
+    and each in the file it came from;
 (b) one source: data/ holds no file of the contract directory (store.schema.json, the store's own schema, alone), and no
     file of the tree outside contract.d/ and the changelogs names the pin, db or constants file of data/ as
     a source; while one of them is still there it is compared with the domain;
