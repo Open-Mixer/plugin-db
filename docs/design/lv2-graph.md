@@ -17,7 +17,7 @@ first in path or newest version. Without an answer plugin-hostd keeps its own to
 
 ## The answer
 
-**plugin-db exports the collection, not a graph.** `<plugin-db/db.h>` installs `pdb_address_parse`, `pdb_lv2_bundle`
+**plugin-db exports the collection, not a graph.** `<plugin-db/api.h>` installs `pdb_address_parse`, `pdb_lv2_bundle`
 and `pdb_collect`. The manifest reader behind them (`src/manifest.c`) is private and reads, of one plugin in one
 `manifest.ttl`, only what the rule and the pin need: the objects of `lv2:binary` and `rdfs:seeAlso`, and
 `lv2:minorVersion` and `lv2:microVersion`. A Turtle graph of a plugin's own files (its ports, units, groups) is the

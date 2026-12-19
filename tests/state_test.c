@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include <plugin-db/db.h>
+#include <plugin-db/api.h>
 
 static const char *const g_states[] = OMX_PLUGIN_DB_STATES_INIT;
 static const char *const g_reasons[] = OMX_PLUGIN_DB_REASONS_INIT;

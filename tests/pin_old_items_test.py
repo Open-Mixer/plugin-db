@@ -7,7 +7,7 @@ ruling R5: the protocol is the lower layer and owns the words both read). This t
 holds or reads them:
 
 (a) the domain plugin-db's items that rebuild pin.json are exactly those of plugin-db's own file format,
-    PLUGIN_DB_PIN_LAYOUT_FORMATS, and the rendered plugin_db_vocabulary.h defines no word of the four;
+    PLUGIN_DB_PIN_LAYOUT_FORMATS, and the rendered vocabulary.h defines no word of the four;
 (b) no file of the tree names any of them, or the OMX_ macros of its words (the changelogs, which record what was, and this
     file are the only places that may);
 (c) sabotage, in scratch copies: one name planted in a C source, in a data file and in a test is found by the scan.
@@ -54,8 +54,8 @@ def main():
     import dbwords
     items = set(dbwords.items("pin.json"))
     check(items == OWN, "(a) the domain's pin.json items are %s" % sorted(items))
-    voc = open(os.path.join(ROOT, "include", "plugin-db", "plugin_db_vocabulary.h")).read()
-    check(not NAME.search(voc), "(a) plugin_db_vocabulary.h defines no word of the four items")
+    voc = open(os.path.join(ROOT, "include", "plugin-db", "vocabulary.h")).read()
+    check(not NAME.search(voc), "(a) vocabulary.h defines no word of the four items")
     found = scan(ROOT)
     check(not found, "(b) no file names any of the four items: %s" % found[:6])
     with tempfile.TemporaryDirectory() as tmp:

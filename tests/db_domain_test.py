@@ -9,7 +9,7 @@
 (b) one source: data/ holds no file of the contract directory (store.schema.json, the store's own schema, alone), and no
     file of the tree outside contract.d/ and the changelogs names the pin, db or constants file of data/ as
     a source; while one of them is still there it is compared with the domain;
-(c) sabotage: a scratch domain with one word dropped makes the renders' --check of plugin_db_tables.h and vocabulary.py
+(c) sabotage: a scratch domain with one word dropped makes the renders' --check of tables.h and vocabulary.py
     red, and gives another digest."""
 import copy
 import hashlib
@@ -94,8 +94,8 @@ def main():
         p = os.path.join(t, "plugin-db.json")
         json.dump(cut, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
         env = dict(os.environ, PLUGIN_DB_DOMAIN=p)
-        check(render_check(env, "render-db.py", "include/plugin-db/plugin_db_tables.h") != 0,
-              "sabotage: a word dropped from the domain makes plugin_db_tables.h's --check red")
+        check(render_check(env, "render-db.py", "include/plugin-db/tables.h") != 0,
+              "sabotage: a word dropped from the domain makes tables.h's --check red")
         check(render_check(env, "render-py.py", "python/plugin_db/vocabulary.py") != 0,
               "sabotage: a word dropped from the domain makes vocabulary.py's --check red")
         os.environ["PLUGIN_DB_DOMAIN"] = p

@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include <plugin-db/db.h>
+#include <plugin-db/api.h>
 
 static const long g_cells[][2] = { { 48000, 128 } };
 static const char *const g_conditions[] = { "cpu=cortex-a76" };

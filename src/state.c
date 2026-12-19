@@ -6,7 +6,7 @@
 
 #include <string.h>
 
-#include <plugin-db/db.h>
+#include <plugin-db/api.h>
 
 static const int g_change_action[] = PDB_RECORD_CHANGES_GROUP_INIT;
 static const int g_action_record[] = PDB_RECORD_ACTIONS_GROUP_INIT;

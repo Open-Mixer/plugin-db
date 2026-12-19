@@ -56,7 +56,7 @@ mkdir "$tmp/bad"
 sed '/^Requires:/d' "$pcdir/plugin-db.pc" > "$tmp/bad/plugin-db.pc"
 if build "$tmp/bad" "$tmp/bad/consumer"; then echo "FAIL a pc file without libcrypto still links the consumer"; exit 1; fi
 sed 's/^Requires:.*/Requires: libcrypto/' "$pcdir/plugin-db.pc" > "$tmp/bad/plugin-db.pc"
-if build "$tmp/bad" "$tmp/bad/consumer"; then echo "FAIL a pc file without libomx-domain still builds the consumer"; exit 1; fi
+if build "$tmp/bad" "$tmp/bad/consumer"; then echo "FAIL a pc file without libomx-contract-domain still builds the consumer"; exit 1; fi
 sed '/^Libs:/d' "$pcdir/plugin-db.pc" > "$tmp/bad/plugin-db.pc"
 if build "$tmp/bad" "$tmp/bad/consumer"; then echo "FAIL a pc file without Libs still links the consumer"; exit 1; fi
 sed '/^Cflags:/d' "$pcdir/plugin-db.pc" > "$tmp/bad/plugin-db.pc"
