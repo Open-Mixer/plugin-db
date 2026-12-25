@@ -11,7 +11,8 @@
 #
 # or one line `not a property: <reason>` for a stop after an allocation of the harness's own
 # fails (fuzz/checks.awk reads them as OSS Verify's tools/check does). A check with neither, or
-# with lines not of that form, turns this red before anything is built: the ratchet.
+# with lines not of that form, turns this red before anything is built: the ratchet. So does a
+# record whose line no longer holds its text (fuzz/record-lines.sh, which make test runs too).
 #
 # Each record is then proved alone. The harness, plain and native, no sanitizer, driven by
 # fuzz/standalone.c and linked against libcrypto, exits 0 on the seed
@@ -71,19 +72,16 @@ if ! git diff --quiet -- include; then
 	exit 2
 fi
 
-# the ratchet: every abort() of fuzz/ has records or is not a property (a run of some harnesses
-# reads every source of fuzz/ but the other harnesses')
+# the sources read here: every one of fuzz/ but the harnesses not asked for
 sources=$(for f in fuzz/*.c fuzz/*.h; do
 	case $f in
 	fuzz/fuzz_*.c) h=${f#fuzz/fuzz_}; case " $HARNESSES " in *" ${h%.c} "*) echo "$f" ;; esac ;;
 	*) echo "$f" ;;
 	esac
 done)
-bad=$(for f in $sources; do awk '{ print NR "|0|" $0 }' "$f" | awk -v file="$f" -f fuzz/checks.awk; done |
-	awk -F: '$5 == "NONE" || $5 == "BAD" { print "  " $1 ":" $3 " (" $5 ")" }')
-if [ -n "$bad" ]; then
-	echo "$bad"
-	echo "make fuzz-records: RED -- checks with no record and no 'not a property' line, or records not of the form"
+# the ratchet, and every record and patch on the line it names
+if ! sh fuzz/record-lines.sh; then
+	echo "make fuzz-records: RED -- before anything is built (above)"
 	exit 1
 fi
 checks=$(for f in $sources; do awk '{ print NR "|0|" $0 }' "$f" | awk -v file="$f" -f fuzz/checks.awk; done |

@@ -201,6 +201,8 @@ python3 only, are part of `make test` (`make test-py`).
 `make test-asan` runs the C tests and the command under AddressSanitizer and UBSan. `make check-tools` also holds the
 rendered vocabulary header to `data/` and validates the package against the contract directory; it needs omx-contract
 and omx-contract-devel. After a change to `data/`, `make render-words render-tables` renders both headers again.
+`make contract-ratchet` runs omx-contract's `omx-contract-ratchet` over the whole tree: every function a change touches,
+internal ones too, states its `PRE:` and `POST:` and checks both, and a C struct that keeps state its invariant.
 
 ## Licence
 

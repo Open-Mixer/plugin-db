@@ -6,7 +6,7 @@
 set -eu
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-fresh() { rm -rf "$tmp/t"; mkdir "$tmp/t"; cp -r Makefile VERSION data include contract.d "$tmp/t/"; }
+fresh() { rm -rf "$tmp/t"; mkdir "$tmp/t"; cp -r Makefile VERSION data include contract.d tools "$tmp/t/"; }
 # plant <file> <sed expression>: the edit must change the file, so an arm never passes on a word that is no longer there
 plant() { cp "$tmp/t/$1" "$tmp/before"; sed -i "$2" "$tmp/t/$1"; ! cmp -s "$tmp/before" "$tmp/t/$1" || { echo "FAIL the sabotage $2 changes nothing in $1"; exit 1; }; }
 

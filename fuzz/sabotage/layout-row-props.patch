@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_layout.c:259 (`qsort(props, p->nproperties, sizeof(*props), phd_layout_bytewise);` is dropped at include/plugin-db/pin.h:364).
+Breaks the check of fuzz/fuzz_layout.c:259 (`qsort(props, p->nproperties, sizeof(*props), phd_layout_bytewise);` is dropped at include/plugin-db/pin.h:627).
 Caught by the seed input "lv2-props" of fuzz_layout.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

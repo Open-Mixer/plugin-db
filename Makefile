@@ -81,7 +81,7 @@ install-python:
 test-tu-split:
 	CC='$(CC)' CFLAGS='$(PROTOCOL_CFLAGS) $(DOMAIN_CFLAGS) $(CRYPTO_CFLAGS)' sh tests/tu-split.sh
 
-test: test-tu-split test-constants-alone test-pin test-pin-elf test-pin-read test-pin-old-items check-tables check-ts test-py test-state test-collect test-store test-golden test-install test-owner-manifest test-sabotage test-db-sabotage version-check test-version-check check-control
+test: test-tu-split test-constants-alone test-pin test-pin-elf test-pin-read test-pin-old-items check-tables check-ts test-py test-state test-collect test-store test-golden test-install test-owner-manifest test-fuzz-record-lines test-sabotage test-db-sabotage version-check test-version-check check-control
 
 tests/pin_test: tests/pin_test.c $(HEADERS)
 	$(CC) -Iinclude $(CRYPTO_CFLAGS) $(CFLAGS) -Werror -o $@ tests/pin_test.c $(CRYPTO_LIBS)
@@ -225,6 +225,16 @@ version-check:
 test-version-check:
 	sh tests/version-check.sh
 
+# The contract ratchet (omx-contract's omx-contract-ratchet, installed with omx-contract; never a copy here): every function
+# a change touches, internal ones too, states PRE: and POST: (or doxygen's @pre and @post) in its doc comment and checks
+# both, and a C struct that keeps state between calls says its invariant and checks it. Judged against the merge base with
+# origin/devel (CONTRACT_BASE=<ref> names another), so only touched code is held to it. CI runs it on every pull request.
+OMX_CONTRACT_RATCHET ?= omx-contract-ratchet
+.PHONY: contract-ratchet
+contract-ratchet:
+	$(OMX_CONTRACT_RATCHET) --self-test
+	$(OMX_CONTRACT_RATCHET) .
+
 # ---------------------------------------------------------------------------------------------------------------------
 # The checks that need tools a package build does not: run by CI (.github/workflows/ci.yml, job words).
 #   check-rendered      vocabulary.h and constants.h are what omx-contract renders from the domain plugin-db
@@ -296,14 +306,21 @@ check-contract-dir:
 test-rendered-sabotage:
 	sh tests/rendered-sabotage.sh
 
+# our domains with the ones they require (info.x-requires: format takes the words of omx-contract's term), staged as one
+# contract directory: what omx-contract reads for the checks and renders below
+CONTRACT_READ = $(BUILD)/contract-read
+.PHONY: contract-read
+contract-read:
+	python3 tools/contract-read.py contract.d $(CONTRACTDIR) $(CONTRACT_READ)
+
 # contract.d/plugin-db/plugin-db.json is the domain, kept by hand: it is in the one formatting and validates, and
 # include/plugin-db/codes.h is what omx-contract renders from it (its x-c-codes items only)
-check-codes render-codes:
+check-codes render-codes: contract-read
 	@command -v $(firstword $(OMX_CONTRACT)) >/dev/null || { echo "$@: no omx-contract command: install omx-contract" >&2; exit 1; }
 	python3 tools/one-source.py data contract.d
-	$(OMX_CONTRACT) fmt --check --contract-dir contract.d
-	$(OMX_CONTRACT) validate --contract-dir contract.d
-	$(OMX_CONTRACT) render --target c --package plugin-db --contract-dir contract.d --out include $(if $(filter check-codes,$@),--check)
+	$(OMX_CONTRACT) fmt --check --contract-dir $(CONTRACT_READ)
+	$(OMX_CONTRACT) validate --contract-dir $(CONTRACT_READ)
+	$(OMX_CONTRACT) render --target c --package plugin-db --contract-dir $(CONTRACT_READ) --out include $(if $(filter check-codes,$@),--check)
 
 # the domain installed, opened by the loader (omx-domain), the codes header, the start-up read and its refusals
 test-domain: $(BIN) $(BUILD)/formats_test
@@ -313,20 +330,23 @@ test-domain: $(BIN) $(BUILD)/formats_test
 # the domain plugin-db's items that carry an x-file render as the words and numbers they declare (omx-contract's
 # docs/render.md, render --with-domain, 3.21.0): from the contract directory alone, so each item's provenance is its
 # domain document, contract.d/plugin-db/plugin-db.json, as it is in plugin-hostd-protocol's copy of the header
-render-words check-rendered:
+render-words check-rendered: contract-read
 	@command -v $(firstword $(OMX_CONTRACT)) >/dev/null || { echo "$@: no $(OMX_CONTRACT) command: install omx-contract" >&2; exit 1; }
-	$(OMX_CONTRACT) render --target c --package $(NAME) --contract-dir contract.d --with-domain contract.d/plugin-db --out include \
+	$(OMX_CONTRACT) render --target c --package $(NAME) --contract-dir $(CONTRACT_READ) --with-domain contract.d/plugin-db --out include \
 	  $(if $(filter check-rendered,$@),--check)
 
 # ---------------------------------------------------------------------------------------------------------------------
 # fuzz (fuzz/README.md): one libFuzzer harness per input surface of pin.h (the text of a pin, the bytes of a layout, the
-# digest), built with clang, AddressSanitizer and UndefinedBehaviorSanitizer into build/fuzz. None is part of `make test`.
+# digest), built with clang, AddressSanitizer and UndefinedBehaviorSanitizer into build/fuzz. `make test` runs only
+# test-fuzz-record-lines, which needs no compiler; ci.yml runs fuzz-corpus-check and fuzz-records on a pull request's head,
+# fuzz.yml all of it at a tag.
 #   make fuzz                   build every harness
 #   make fuzz-run FUZZ_TIME=60  fuzz each for the budget; red on any crash, the input left in fuzz/findings/
 #   make fuzz-sabotage          each patch of fuzz/sabotage/ must make its harness abort on a seed, in the property its
 #                               header names
 #   make fuzz-records           each check's mutant: and input: record, alone, must make that check abort on that seed;
 #                               red on a check with no record and no not-a-property line
+#   make test-fuzz-record-lines each record's old text is still once on the line it names
 #   make fuzz-coverage          line coverage of the header over each seed corpus, red below fuzz/coverage-floor.txt
 #                               or on a property check no seed reaches
 #   make fuzz-corpus            write fuzz/corpus/ again; fuzz-corpus-check is red when it is not what that writes
@@ -349,6 +369,11 @@ fuzz-run: fuzz
 
 fuzz-sabotage:
 	FUZZ_BUILD=$(FUZZ_BUILD) MAKE="$(MAKE)" fuzz/sabotage.sh
+
+# every record and sabotage patch names a line of include/ that still holds its text (fuzz/record-lines.sh)
+.PHONY: test-fuzz-record-lines
+test-fuzz-record-lines:
+	sh fuzz/record-lines.sh
 
 # each record built plain and native with fuzz/standalone.c for its driver, no sanitizer, as the OSS Verify coverage
 # build is

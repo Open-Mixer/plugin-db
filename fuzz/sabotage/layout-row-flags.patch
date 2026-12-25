@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_layout.c:228 (`p->flags, 1` is `p->flags, 0` at include/plugin-db/pin.h:330).
+Breaks the check of fuzz/fuzz_layout.c:228 (`p->flags, 1` is `p->flags, 0` at include/plugin-db/pin.h:593).
 Caught by the seed input "clap-basic" of fuzz_layout.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

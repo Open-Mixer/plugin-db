@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_pin.c:72 (`s[n] == '\0'` is `1` at include/plugin-db/pin.h:143).
+Breaks the check of fuzz/fuzz_pin.c:75 (`s[n] == '\0'` is `1` at include/plugin-db/pin.h:406).
 Caught by the seed input "digest-65" of fuzz_pin.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

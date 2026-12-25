@@ -5845,7 +5845,7 @@
           {
             "const": "bar",
             "title": "bar",
-            "description": "units:bar (http://lv2plug.in/ns/extensions/units#bar) is the standard unit bar",
+            "description": "units:bar (http://lv2plug.in/ns/extensions/units#bar) is the standard unit {PARAM_UNITS.bar}",
             "x-code": 0,
             "x-from": [
               {
@@ -5857,7 +5857,7 @@
           {
             "const": "beat",
             "title": "beat",
-            "description": "units:beat (http://lv2plug.in/ns/extensions/units#beat) is the standard unit beat",
+            "description": "units:beat (http://lv2plug.in/ns/extensions/units#beat) is the standard unit {PARAM_UNITS.beat}",
             "x-code": 1,
             "x-from": [
               {
@@ -5869,7 +5869,7 @@
           {
             "const": "bpm",
             "title": "bpm",
-            "description": "units:bpm (http://lv2plug.in/ns/extensions/units#bpm) is the standard unit bpm",
+            "description": "units:bpm (http://lv2plug.in/ns/extensions/units#bpm) is the standard unit {PARAM_UNITS.bpm}",
             "x-code": 2,
             "x-from": [
               {
@@ -5881,7 +5881,7 @@
           {
             "const": "cents",
             "title": "cent",
-            "description": "units:cent (http://lv2plug.in/ns/extensions/units#cent) is the standard unit cents",
+            "description": "units:cent (http://lv2plug.in/ns/extensions/units#cent) is the standard unit {PARAM_UNITS.cents}",
             "x-code": 3,
             "x-from": [
               {
@@ -5893,7 +5893,7 @@
           {
             "const": "cm",
             "title": "cm",
-            "description": "units:cm (http://lv2plug.in/ns/extensions/units#cm) is the standard unit cm",
+            "description": "units:cm (http://lv2plug.in/ns/extensions/units#cm) is the standard unit {PARAM_UNITS.cm}",
             "x-code": 4,
             "x-from": [
               {
@@ -5905,7 +5905,7 @@
           {
             "const": "coef",
             "title": "coef",
-            "description": "units:coef (http://lv2plug.in/ns/extensions/units#coef) is the standard unit coef",
+            "description": "units:coef (http://lv2plug.in/ns/extensions/units#coef) is the standard unit {PARAM_UNITS.coef}",
             "x-code": 5,
             "x-from": [
               {
@@ -5917,7 +5917,7 @@
           {
             "const": "dB",
             "title": "db",
-            "description": "units:db (http://lv2plug.in/ns/extensions/units#db) is the standard unit dB",
+            "description": "units:db (http://lv2plug.in/ns/extensions/units#db) is the standard unit {PARAM_UNITS.dB}",
             "x-code": 6,
             "x-from": [
               {
@@ -5929,7 +5929,7 @@
           {
             "const": "deg",
             "title": "degree",
-            "description": "units:degree (http://lv2plug.in/ns/extensions/units#degree) is the standard unit deg",
+            "description": "units:degree (http://lv2plug.in/ns/extensions/units#degree) is the standard unit {PARAM_UNITS.deg}",
             "x-code": 7,
             "x-from": [
               {
@@ -5941,7 +5941,7 @@
           {
             "const": "frames",
             "title": "frame",
-            "description": "units:frame (http://lv2plug.in/ns/extensions/units#frame) is the standard unit frames",
+            "description": "units:frame (http://lv2plug.in/ns/extensions/units#frame) is the standard unit {PARAM_UNITS.frames}",
             "x-code": 8,
             "x-from": [
               {
@@ -5953,7 +5953,7 @@
           {
             "const": "Hz",
             "title": "hz",
-            "description": "units:hz (http://lv2plug.in/ns/extensions/units#hz) is the standard unit Hz",
+            "description": "units:hz (http://lv2plug.in/ns/extensions/units#hz) is the standard unit {PARAM_UNITS.Hz}",
             "x-code": 9,
             "x-from": [
               {
@@ -5965,7 +5965,7 @@
           {
             "const": "inch",
             "title": "inch",
-            "description": "units:inch (http://lv2plug.in/ns/extensions/units#inch) is the standard unit inch",
+            "description": "units:inch (http://lv2plug.in/ns/extensions/units#inch) is the standard unit {PARAM_UNITS.inch}",
             "x-code": 10,
             "x-from": [
               {
@@ -5977,7 +5977,7 @@
           {
             "const": "kHz",
             "title": "khz",
-            "description": "units:khz (http://lv2plug.in/ns/extensions/units#khz) is the standard unit kHz",
+            "description": "units:khz (http://lv2plug.in/ns/extensions/units#khz) is the standard unit {PARAM_UNITS.kHz}",
             "x-code": 11,
             "x-from": [
               {
@@ -5989,7 +5989,7 @@
           {
             "const": "km",
             "title": "km",
-            "description": "units:km (http://lv2plug.in/ns/extensions/units#km) is the standard unit km",
+            "description": "units:km (http://lv2plug.in/ns/extensions/units#km) is the standard unit {PARAM_UNITS.km}",
             "x-code": 12,
             "x-from": [
               {
@@ -6001,7 +6001,7 @@
           {
             "const": "m",
             "title": "m",
-            "description": "units:m (http://lv2plug.in/ns/extensions/units#m) is the standard unit m",
+            "description": "units:m (http://lv2plug.in/ns/extensions/units#m) is the standard unit {PARAM_UNITS.m}",
             "x-code": 13,
             "x-from": [
               {
@@ -6013,7 +6013,7 @@
           {
             "const": "MHz",
             "title": "mhz",
-            "description": "units:mhz (http://lv2plug.in/ns/extensions/units#mhz) is the standard unit MHz",
+            "description": "units:mhz (http://lv2plug.in/ns/extensions/units#mhz) is the standard unit {PARAM_UNITS.MHz}",
             "x-code": 14,
             "x-from": [
               {
@@ -6025,7 +6025,7 @@
           {
             "const": "midiNote",
             "title": "midiNote",
-            "description": "units:midiNote (http://lv2plug.in/ns/extensions/units#midiNote) is the standard unit midiNote",
+            "description": "units:midiNote (http://lv2plug.in/ns/extensions/units#midiNote) is the standard unit {PARAM_UNITS.midiNote}",
             "x-code": 15,
             "x-from": [
               {
@@ -6037,7 +6037,7 @@
           {
             "const": "mile",
             "title": "mile",
-            "description": "units:mile (http://lv2plug.in/ns/extensions/units#mile) is the standard unit mile",
+            "description": "units:mile (http://lv2plug.in/ns/extensions/units#mile) is the standard unit {PARAM_UNITS.mile}",
             "x-code": 16,
             "x-from": [
               {
@@ -6049,7 +6049,7 @@
           {
             "const": "min",
             "title": "min",
-            "description": "units:min (http://lv2plug.in/ns/extensions/units#min) is the standard unit min",
+            "description": "units:min (http://lv2plug.in/ns/extensions/units#min) is the standard unit {PARAM_UNITS.min}",
             "x-code": 17,
             "x-from": [
               {
@@ -6061,7 +6061,7 @@
           {
             "const": "mm",
             "title": "mm",
-            "description": "units:mm (http://lv2plug.in/ns/extensions/units#mm) is the standard unit mm",
+            "description": "units:mm (http://lv2plug.in/ns/extensions/units#mm) is the standard unit {PARAM_UNITS.mm}",
             "x-code": 18,
             "x-from": [
               {
@@ -6073,7 +6073,7 @@
           {
             "const": "ms",
             "title": "ms",
-            "description": "units:ms (http://lv2plug.in/ns/extensions/units#ms) is the standard unit ms",
+            "description": "units:ms (http://lv2plug.in/ns/extensions/units#ms) is the standard unit {PARAM_UNITS.ms}",
             "x-code": 19,
             "x-from": [
               {
@@ -6085,7 +6085,7 @@
           {
             "const": "oct",
             "title": "oct",
-            "description": "units:oct (http://lv2plug.in/ns/extensions/units#oct) is the standard unit oct",
+            "description": "units:oct (http://lv2plug.in/ns/extensions/units#oct) is the standard unit {PARAM_UNITS.oct}",
             "x-code": 20,
             "x-from": [
               {
@@ -6097,7 +6097,7 @@
           {
             "const": "percent",
             "title": "pc",
-            "description": "units:pc (http://lv2plug.in/ns/extensions/units#pc) is the standard unit percent",
+            "description": "units:pc (http://lv2plug.in/ns/extensions/units#pc) is the standard unit {PARAM_UNITS.percent}",
             "x-code": 21,
             "x-from": [
               {
@@ -6109,7 +6109,7 @@
           {
             "const": "s",
             "title": "s",
-            "description": "units:s (http://lv2plug.in/ns/extensions/units#s) is the standard unit s",
+            "description": "units:s (http://lv2plug.in/ns/extensions/units#s) is the standard unit {PARAM_UNITS.s}",
             "x-code": 22,
             "x-from": [
               {
@@ -6121,7 +6121,7 @@
           {
             "const": "st",
             "title": "semitone12TET",
-            "description": "units:semitone12TET (http://lv2plug.in/ns/extensions/units#semitone12TET) is the standard unit st",
+            "description": "units:semitone12TET (http://lv2plug.in/ns/extensions/units#semitone12TET) is the standard unit {PARAM_UNITS.st}",
             "x-code": 23,
             "x-from": [
               {
@@ -6140,42 +6140,42 @@
           {
             "const": "dBFS",
             "title": "dbfs",
-            "description": "urn:openmixer:unit#dBFS is the standard unit dBFS",
+            "description": "urn:openmixer:unit#dBFS is the standard unit {PARAM_UNITS.dBFS}",
             "x-code": 0,
             "x-uri": "urn:openmixer:unit#dBFS"
           },
           {
             "const": "LUFS",
             "title": "lufs",
-            "description": "urn:openmixer:unit#LUFS is the standard unit LUFS",
+            "description": "urn:openmixer:unit#LUFS is the standard unit {PARAM_UNITS.LUFS}",
             "x-code": 1,
             "x-uri": "urn:openmixer:unit#LUFS"
           },
           {
             "const": "ratio",
             "title": "ratio",
-            "description": "urn:openmixer:unit#ratio is the standard unit ratio",
+            "description": "urn:openmixer:unit#ratio is the standard unit {PARAM_UNITS.ratio}",
             "x-code": 2,
             "x-uri": "urn:openmixer:unit#ratio"
           },
           {
             "const": "dBu",
             "title": "dbu",
-            "description": "urn:openmixer:unit#dBu is the standard unit dBu",
+            "description": "urn:openmixer:unit#dBu is the standard unit {PARAM_UNITS.dBu}",
             "x-code": 3,
             "x-uri": "urn:openmixer:unit#dBu"
           },
           {
             "const": "dBPerOct",
             "title": "dboct",
-            "description": "urn:openmixer:unit#dBoct is the standard unit dBPerOct",
+            "description": "urn:openmixer:unit#dBoct is the standard unit {PARAM_UNITS.dBPerOct}",
             "x-code": 4,
             "x-uri": "urn:openmixer:unit#dBoct"
           },
           {
             "const": "dBPerS",
             "title": "dbs",
-            "description": "urn:openmixer:unit#dBs is the standard unit dBPerS",
+            "description": "urn:openmixer:unit#dBs is the standard unit {PARAM_UNITS.dBPerS}",
             "x-code": 5,
             "x-uri": "urn:openmixer:unit#dBs"
           }

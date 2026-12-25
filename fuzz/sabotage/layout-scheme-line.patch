@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_layout.c:126 (`"omx-layout/1"` is `"omx-layout/2"` at include/plugin-db/pin.h:50).
+Breaks the check of fuzz/fuzz_layout.c:126 (`"omx-layout/1"` is `"omx-layout/2"` at include/plugin-db/pin.h:54).
 Caught by the seed input "clap-basic" of fuzz_layout.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

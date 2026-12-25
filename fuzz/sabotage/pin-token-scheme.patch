@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_pin.c:103 (`token` is `token + 1` at include/plugin-db/pin.h:158).
+Breaks the check of fuzz/fuzz_pin.c:115 (`token` is `token + 1` at include/plugin-db/pin.h:421).
 Caught by the seed input "token-ok" of fuzz_pin.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

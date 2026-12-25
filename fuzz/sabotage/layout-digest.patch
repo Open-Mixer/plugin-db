@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_layout.c:296 (`data, size` is `data, size > 1 ? size - 1 : size` at include/plugin-db/pin.h:395).
+Breaks the check of fuzz/fuzz_layout.c:296 (`data, size` is `data, size > 1 ? size - 1 : size` at include/plugin-db/pin.h:658).
 Caught by the seed input "clap-basic" of fuzz_layout.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

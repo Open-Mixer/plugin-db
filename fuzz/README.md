@@ -5,13 +5,14 @@
 
 plugin-db is header-only (`include/plugin-db/pin.h`). Three things in it read bytes that
 come from outside, and each has a libFuzzer harness here, built with clang under
-AddressSanitizer and UndefinedBehaviorSanitizer and run in CI on every push and pull request
-(`.github/workflows/fuzz.yml`). The harnesses are written to the build contract of OSS Verify
+AddressSanitizer and UndefinedBehaviorSanitizer and run in CI at every release tag
+(`.github/workflows/fuzz.yml`). Before a merge `ci.yml` runs `make fuzz-records`, and every pull
+request `fuzz/record-lines.sh`. The harnesses are written to the build contract of OSS Verify
 (its `docs/build-contract.md`, "The checks of a fuzz target").
 
 | Harness | Reads | Properties |
 | --- | --- | --- |
-| `fuzz_pin` | a digest, a layout pin `<scheme>:<sha256>`, a verdict word, a pool word: the text of a pin line a host reads back | digest charset, digest length, token refusal, token scheme, token digest, verdict, pool |
+| `fuzz_pin` | the size of the scheme buffer (one byte), then a digest, a layout pin `<scheme>:<sha256>`, a verdict word, a pool word: the text of a pin line a host reads back | digest charset, digest length, token refusal, token scheme, token digest, verdict, pool |
 | `fuzz_layout` | the `omx-layout/1` bytes written from the parameters of a CLAP plugin or the control ports of an LV2 plugin (any name, number, flag and property a plugin chooses), and their fingerprint | scheme line, row index, row name, row number, row flags, row direction, row props, row end, end, digest |
 | `fuzz_digest` | the SHA-256 of any bytes, whole, in chunks, and given up half way | value, chunks, form, state, failed |
 
@@ -45,8 +46,8 @@ carries one or more records, as OSS Verify's `tools/check` reads them:
 
 ```
 /* A digest of any other length is never a digest.
- * contract: include/plugin-db/pin.h:49
- * mutant: include/plugin-db/pin.h:143 `s[n] == '\0'` -> `1`
+ * contract: include/plugin-db/pin.h:398
+ * mutant: include/plugin-db/pin.h:406 `s[n] == '\0'` -> `1`
  * input: digest-65 */
 ```
 
@@ -54,7 +55,12 @@ A record is a one-line change of `include/plugin-db/pin.h` and the seed it shows
 change, that seed makes THAT check abort; without it, the seed passes. The one stop that is not
 a property, the harness's own failed allocation, carries `not a property:` in place of a record.
 
-`make fuzz-records` (`fuzz/records.sh`) proves every record at this commit. First the ratchet:
+`make test-fuzz-record-lines` (`fuzz/record-lines.sh`, part of `make test`, no compiler) is red
+when the line a record or a sabotage patch names no longer holds its text once, and says where
+the text is now: a change to `pin.h` that moves lines corrects the records in the same change.
+
+`make fuzz-records` (`fuzz/records.sh`) proves every record at this commit. First that check and
+the ratchet:
 `fuzz/checks.awk` reads every `abort()` of `fuzz/` and its comment, and a check with no record
 and no `not a property:` line is red before anything is built. Then each record alone: it makes
 the change (the old text must occur once on that line), builds the plain native harness
@@ -92,6 +98,7 @@ what it shows.
 ```
 make fuzz                    # build the three harnesses
 make fuzz-corpus-check
+make test-fuzz-record-lines
 make fuzz-records
 make fuzz-sabotage
 make fuzz-coverage           # LLVM_COV=llvm-cov-18 LLVM_PROFDATA=llvm-profdata-18 on a Debian

@@ -1,3 +1,20 @@
+plugin-db (0.7.0) unstable; urgency=medium
+
+  * omx-contract 0.32.0: the domain format's term kinds and statuses each
+    name the word of omx-contract's domain term they are, and the domain
+    requires term.
+  * A contract ratchet gate: every function a change touches states its PRE
+    and POST and checks both.
+
+ -- Pau Aliagas <linuxnow@gmail.com>  Tue, 22 Dec 2026 22:40:49 +0100
+
+plugin-db (0.6.2) unstable; urgency=medium
+
+  * The resource kinds and units are read from plugin-hostd-protocol's
+    domain resource, where they live now.
+
+ -- Pau Aliagas <linuxnow@gmail.com>  Tue, 22 Dec 2026 17:57:09 +0100
+
 plugin-db (0.6.1) unstable; urgency=medium
 
   * The word goldens follow the renames, and the trixie test builds against

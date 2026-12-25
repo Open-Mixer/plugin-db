@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_layout.c:147 (`qsort(order, count, sizeof(*order), phd_layout_clap_order);` is dropped at include/plugin-db/pin.h:314).
+Breaks the check of fuzz/fuzz_layout.c:147 (`qsort(order, count, sizeof(*order), phd_layout_clap_order);` is dropped at include/plugin-db/pin.h:577).
 Caught by the seed input "clap-unsorted" of fuzz_layout.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

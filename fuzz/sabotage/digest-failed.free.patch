@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_digest.c:134 (`EVP_MD_CTX_free(c->ctx);` is dropped at include/plugin-db/pin.h:77).
+Breaks the check of fuzz/fuzz_digest.c:134 (`EVP_MD_CTX_free(c->ctx);` is dropped at include/plugin-db/pin.h:81).
 Caught by the seed input "abandoned" of fuzz_digest.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

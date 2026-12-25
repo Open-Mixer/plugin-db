@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_pin.c:91 (`colon == token ||` is dropped at include/plugin-db/pin.h:153).
+Breaks the check of fuzz/fuzz_pin.c:103 (`colon == token ||` is dropped at include/plugin-db/pin.h:416).
 Caught by the seed input "token-empty-scheme" of fuzz_pin.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

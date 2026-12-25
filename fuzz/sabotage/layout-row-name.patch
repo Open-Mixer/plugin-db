@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_layout.c:181 (`(x < y ? -1 : x > y)` is `(x < y ? 1 : x > y)` at include/plugin-db/pin.h:287).
+Breaks the check of fuzz/fuzz_layout.c:181 (`(x < y ? -1 : x > y)` is `(x < y ? 1 : x > y)` at include/plugin-db/pin.h:550).
 Caught by the seed input "clap-tie" of fuzz_layout.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_pin.c:60 (`s[n] <= 'f'` is `s[n] <= 'g'` at include/plugin-db/pin.h:141).
+Breaks the check of fuzz/fuzz_pin.c:63 (`s[n] <= 'f'` is `s[n] <= 'g'` at include/plugin-db/pin.h:404).
 Caught by the seed input "digest-g" of fuzz_pin.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

@@ -1,5 +1,5 @@
 Name: plugin-db
-Version: 0.6.1
+Version: 0.7.0
 Release: %{?omx_build}%{!?omx_build:1}%{?dist}
 License: GPL-3.0-or-later
 Summary: The plugin database: the pin, the address form, the store and the state
@@ -214,6 +214,17 @@ English source sentence.
 # END langpacks
 
 %changelog
+* Tue Dec 22 2026 Pau Aliagas <linuxnow@gmail.com> - 0.7.0-1
+- omx-contract 0.32.0: the domain format's term kinds and statuses each name
+  the word of omx-contract's domain term they are, and the domain requires
+  term.
+- A contract ratchet gate: every function a change touches states its PRE
+  and POST and checks both.
+
+* Tue Dec 22 2026 Pau Aliagas <linuxnow@gmail.com> - 0.6.2-1
+- The resource kinds and units are read from plugin-hostd-protocol's domain
+  resource, where they live now.
+
 * Sat Dec 19 2026 Pau Aliagas <linuxnow@gmail.com> - 0.6.1-1
 - The word goldens follow the renames, and the trixie test builds against
   the served protocol debs; 0.6.0 was tagged before these fixes.

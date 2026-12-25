@@ -6,7 +6,10 @@
     "title": "The terms every plugin format shares",
     "version": "0.1.0",
     "x-owner": "plugin-db",
-    "x-stability": "experimental"
+    "x-stability": "experimental",
+    "x-requires": [
+      "term"
+    ]
   },
   "components": {
     "schemas": {
@@ -18,157 +21,339 @@
             "const": "specification",
             "title": "specification",
             "description": "A specification as a whole.",
-            "x-code": 0
+            "x-code": 0,
+            "x-text": "A specification as a whole.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "specification"
+              }
+            ]
           },
           {
             "const": "class",
             "title": "class",
             "description": "A class of things a specification defines.",
-            "x-code": 1
+            "x-code": 1,
+            "x-text": "A class of things a specification defines.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "class"
+              }
+            ]
           },
           {
             "const": "plugin-class",
             "title": "pluginClass",
             "description": "A class a plugin is of.",
-            "x-code": 2
+            "x-code": 2,
+            "x-text": "A class a plugin is of.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "pluginClass"
+              }
+            ]
           },
           {
             "const": "property",
             "title": "property",
             "description": "A property a thing may carry.",
-            "x-code": 3
+            "x-code": 3,
+            "x-text": "A property a thing may carry.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "property"
+              }
+            ]
           },
           {
             "const": "datatype",
             "title": "datatype",
             "description": "A datatype a value may have.",
-            "x-code": 4
+            "x-code": 4,
+            "x-text": "A datatype a value may have.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "datatype"
+              }
+            ]
           },
           {
             "const": "port-property",
             "title": "portProperty",
             "description": "A property a port may carry.",
-            "x-code": 5
+            "x-code": 5,
+            "x-text": "A property a port may carry.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "portProperty"
+              }
+            ]
           },
           {
             "const": "feature",
             "title": "feature",
             "description": "A feature a plugin may require or offer.",
-            "x-code": 6
+            "x-code": 6,
+            "x-text": "A feature a plugin may require or offer.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "feature"
+              }
+            ]
           },
           {
             "const": "extension-data",
             "title": "extensionData",
             "description": "Data a plugin hands a host to extend it.",
-            "x-code": 7
+            "x-code": 7,
+            "x-text": "Data a plugin hands a host to extend it.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "extensionData"
+              }
+            ]
           },
           {
             "const": "option",
             "title": "option",
             "description": "An option a host sets.",
-            "x-code": 8
+            "x-code": 8,
+            "x-text": "An option a host sets.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "option"
+              }
+            ]
           },
           {
             "const": "parameter",
             "title": "parameter",
             "description": "A parameter a host or plugin states.",
-            "x-code": 9
+            "x-code": 9,
+            "x-text": "A parameter a host or plugin states.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "parameter"
+              }
+            ]
           },
           {
             "const": "channel",
             "title": "channel",
             "description": "A channel designation.",
-            "x-code": 10
+            "x-code": 10,
+            "x-text": "A channel designation.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "channel"
+              }
+            ]
           },
           {
             "const": "port-protocol",
             "title": "portProtocol",
             "description": "A protocol a port speaks.",
-            "x-code": 11
+            "x-code": 11,
+            "x-text": "A protocol a port speaks.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "portProtocol"
+              }
+            ]
           },
           {
             "const": "unit",
             "title": "unit",
             "description": "A unit a value is measured in.",
-            "x-code": 12
+            "x-code": 12,
+            "x-text": "A unit a value is measured in.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "unit"
+              }
+            ]
           },
           {
             "const": "individual",
             "title": "individual",
             "description": "A named individual of a class.",
-            "x-code": 13
+            "x-code": 13,
+            "x-text": "A named individual of a class.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "individual"
+              }
+            ]
           },
           {
             "const": "extension",
             "title": "extension",
             "description": "An extension a host or plugin may offer.",
-            "x-code": 14
+            "x-code": 14,
+            "x-text": "An extension a host or plugin may offer.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "extension"
+              }
+            ]
           },
           {
             "const": "factory",
             "title": "factory",
             "description": "A factory a library exposes.",
-            "x-code": 15
+            "x-code": 15,
+            "x-text": "A factory a library exposes.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "factory"
+              }
+            ]
           },
           {
             "const": "plugin-feature",
             "title": "pluginFeature",
             "description": "A feature a plugin declares about itself.",
-            "x-code": 16
+            "x-code": 16,
+            "x-text": "A feature a plugin declares about itself.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "pluginFeature"
+              }
+            ]
           },
           {
             "const": "port-type",
             "title": "portType",
             "description": "A type a port may have.",
-            "x-code": 17
+            "x-code": 17,
+            "x-text": "A type a port may have.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "portType"
+              }
+            ]
           },
           {
             "const": "window-api",
             "title": "windowApi",
             "description": "A windowing API a graphical interface may use.",
-            "x-code": 18
+            "x-code": 18,
+            "x-text": "A windowing API a graphical interface may use.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "windowApi"
+              }
+            ]
           },
           {
             "const": "event-type",
             "title": "eventType",
             "description": "A type of event.",
-            "x-code": 19
+            "x-code": 19,
+            "x-text": "A type of event.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "eventType"
+              }
+            ]
           },
           {
             "const": "note-dialect",
             "title": "noteDialect",
             "description": "A dialect a note port speaks.",
-            "x-code": 20
+            "x-code": 20,
+            "x-text": "A dialect a note port speaks.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "noteDialect"
+              }
+            ]
           },
           {
             "const": "process-status",
             "title": "processStatus",
             "description": "A status a process call returns.",
-            "x-code": 21
+            "x-code": 21,
+            "x-text": "A status a process call returns.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "processStatus"
+              }
+            ]
           },
           {
             "const": "log-severity",
             "title": "logSeverity",
             "description": "A severity a log line carries.",
-            "x-code": 22
+            "x-code": 22,
+            "x-text": "A severity a log line carries.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "logSeverity"
+              }
+            ]
           },
           {
             "const": "flag",
             "title": "flag",
             "description": "A bit of a set of flags.",
-            "x-code": 23
+            "x-code": 23,
+            "x-text": "A bit of a set of flags.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "flag"
+              }
+            ]
           },
           {
             "const": "enum-value",
             "title": "enumValue",
             "description": "A value of an enumeration.",
-            "x-code": 24
+            "x-code": 24,
+            "x-text": "A value of an enumeration.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "enumValue"
+              }
+            ]
           },
           {
             "const": "constant",
             "title": "constant",
             "description": "A constant a header declares.",
-            "x-code": 25
+            "x-code": 25,
+            "x-text": "A constant a header declares.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_KINDS",
+                "x-term": "constant"
+              }
+            ]
           }
         ]
       },
@@ -180,19 +365,40 @@
             "const": "used",
             "title": "used",
             "description": "A consumer reads or writes the term today.",
-            "x-code": 0
+            "x-code": 0,
+            "x-text": "A consumer reads or writes the term today.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_STATUSES",
+                "x-term": "used"
+              }
+            ]
           },
           {
             "const": "supported-later",
             "title": "supportedLater",
             "description": "An issue brings the term.",
-            "x-code": 1
+            "x-code": 1,
+            "x-text": "An issue brings the term.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_STATUSES",
+                "x-term": "supportedLater"
+              }
+            ]
           },
           {
             "const": "out-of-scope",
             "title": "outOfScope",
             "description": "A ruling keeps the term out.",
-            "x-code": 2
+            "x-code": 2,
+            "x-text": "A ruling keeps the term out.",
+            "x-from": [
+              {
+                "$ref": "https://openmixer.org/contract/term#/components/schemas/TERM_STATUSES",
+                "x-term": "outOfScope"
+              }
+            ]
           }
         ]
       }

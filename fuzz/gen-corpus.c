@@ -41,12 +41,15 @@ static void emit(const char *harness, const char *name)
 	len = 0;
 }
 
-/* a string written as the whole input of fuzz_pin */
-static void pin(const char *name, const char *s)
+/* an input of fuzz_pin: the size the layout pin's reader is told, then the string */
+static void pin_size(const char *name, unsigned scheme_size, const char *s)
 {
+	u8(scheme_size);
 	raw(s, strlen(s));
 	emit("pin", name);
 }
+
+static void pin(const char *name, const char *s) { pin_size(name, 32, s); }
 
 static const uint64_t D_HALF = 0x3fe0000000000000ull, D_ONE = 0x3ff0000000000000ull, D_PI = 0x400921fb54442d18ull,
 		      D_NEG = 0xc059000000000000ull, D_ZERO = 0, D_NZERO = 0x8000000000000000ull,
@@ -107,6 +110,13 @@ int main(int argc, char **argv)
 	pin("token-scheme-31", t);
 	snprintf(t, sizeof t, "%.32s:%s", "sssssssssssssssssssssssssssssssss", H);
 	pin("token-scheme-32", t);
+	snprintf(t, sizeof t, "omx-layout/1:%s", H);
+	pin_size("token-size-0", 0, t);
+	pin_size("token-size-4", 4, t);
+	pin_size("token-size-12", 12, t);
+	pin_size("token-size-13", 13, t);
+	snprintf(t, sizeof t, "%.63s:%s", "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss", H);
+	pin_size("token-size-64", 64, t);
 	pin("token-no-colon", H);
 	pin("token-bad-digest", "omx-layout/1:0123456789");
 	pin("verdict-in-process", "in-process");

@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Pau Aliagas <linuxnow@gmail.com>
 """plugin-db's domains are the one source of what moved into them: no plugin-db test or tool reads omx-contract's old
-homes of the moved items (its LV2 formats directory, its plugin-features file, the LV2 froms of data/resource-profile.json's
-RESOURCE_KINDS and RESOURCE_UNITS) as a second source (sorting pass V24, V27a, F1).
+homes of the moved items (its LV2 formats directory, its plugin-features file, its data/resource-profile.json with the LV2 froms
+of RESOURCE_KINDS and RESOURCE_UNITS) as a second source (sorting pass V24, V27a, F1).
 
 (a) the call: lv2_domain_test.py and plugin_feature_test.py run against a standard that holds a poisoned copy of each
-    old home (an LV2 term changed, a plugin feature word changed, a wrong LV2 from on a resource kind) stay green and
+    old home (an LV2 term changed, a plugin feature word changed, other resource words, a wrong LV2 from on a resource kind) stay green and
     never compare with it;
 (b) no file of tests/ or tools/ names an old home in a path it builds.
 The standard is $OMX_STANDARD_DIR, else the installed contract directory (pkg-config omx-contract)."""
@@ -21,8 +21,8 @@ import tempfile
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 ME = os.path.abspath(__file__)
 TESTS = ["lv2_domain_test.py", "plugin_feature_test.py"]
-# a path built to an old home: a join or a string naming formats/lv2 or plugin-features.json
-OLD_PATH = re.compile(r'"formats",\s*"lv2"|"[^"\s]*formats/lv2[^"\s]*"|"plugin-features\.json"')
+# a path built to an old home: a join or a string naming formats/lv2, plugin-features.json or resource-profile.json
+OLD_PATH = re.compile(r'"formats",\s*"lv2"|"[^"\s]*formats/lv2[^"\s]*"|"plugin-features\.json"|"resource-profile\.json"')
 
 failures = []
 
@@ -34,7 +34,11 @@ def check(ok, what):
 
 
 def poison(std):
-    """write a changed copy of each old home into the standard std"""
+    """write a changed copy of each old home into the standard std, there or not, and a wrong LV2 from into the live
+    RESOURCE_KINDS.
+    PRE: std is a directory.
+    POST: each of the three old homes is a file."""
+    assert os.path.isdir(std), f"PRE: {std!r} is no directory"
     om = os.path.join(std, "omx-contract")
     os.makedirs(os.path.join(om, "formats", "lv2"), exist_ok=True)
     json.dump({"LV2_WORKER_TERMS": {"kind": "terms", "doc": "poisoned", "format": "lv2",
@@ -44,12 +48,11 @@ def poison(std):
     json.dump({"PLUGIN_FEATURE_OTHER": {"kind": "words", "since": "0.0.0", "doc": "poisoned",
                                         "words": {"poisoned": {"word": "poisoned", "text": {"en": "poisoned"}}}}},
               open(os.path.join(om, "plugin-features.json"), "w"))
-    rp = os.path.join(om, "resource-profile.json")
-    if os.path.exists(rp):
-        d = json.load(open(rp))
-        if "RESOURCE_KINDS" in d:
-            d["RESOURCE_KINDS"]["words"]["latency"]["from"] = ["LV2_CORE_TERMS#poisoned"]
-            json.dump(d, open(rp, "w"))
+    json.dump({item: {"kind": "words", "since": "0.0.0", "doc": "poisoned",
+                      "words": {"poisoned": {"word": "poisoned", "text": {"en": "poisoned"}, "from": [term]}}}
+               for item, term in (("RESOURCE_KINDS", "LV2_CORE_TERMS#poisoned"),
+                                  ("RESOURCE_UNITS", "LV2_UNITS_TERMS#poisoned"))},
+              open(os.path.join(om, "resource-profile.json"), "w"))
     for p in glob.glob(os.path.join(std, "*", "*.json")):
         try:
             d = json.load(open(p))
@@ -61,6 +64,9 @@ def poison(std):
             w["x-from"] = [{"$ref": "https://openmixer.org/contract/lv2#/components/schemas/LV2_CORE_TERMS",
                             "x-term": "poisoned"}]
             json.dump(d, open(p, "w"))
+    written = [os.path.join(om, *p) for p in (("formats", "lv2", "worker.json"), ("plugin-features.json",),
+                                              ("resource-profile.json",))]
+    assert all(os.path.isfile(p) for p in written), f"POST: an old home is missing of {written}"
 
 
 def main():

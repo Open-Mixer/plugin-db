@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_layout.c:238 (`p->output ? "out" : "in"` is `p->output ? "in" : "out"` at include/plugin-db/pin.h:370).
+Breaks the check of fuzz/fuzz_layout.c:238 (`p->output ? "out" : "in"` is `p->output ? "in" : "out"` at include/plugin-db/pin.h:633).
 Caught by the seed input "lv2-basic" of fuzz_layout.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

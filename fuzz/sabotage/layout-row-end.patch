@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_layout.c:271 (`"\n"` is `" "` at include/plugin-db/pin.h:331).
+Breaks the check of fuzz/fuzz_layout.c:271 (`"\n"` is `" "` at include/plugin-db/pin.h:594).
 Caught by the seed input "clap-basic" of fuzz_layout.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

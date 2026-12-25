@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_pin.c:115 (`colon + 1` is `colon` at include/plugin-db/pin.h:160).
+Breaks the check of fuzz/fuzz_pin.c:127 (`colon + 1` is `colon` at include/plugin-db/pin.h:423).
 Caught by the seed input "token-ok" of fuzz_pin.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

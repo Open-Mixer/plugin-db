@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_layout.c:213 (`!declared` is `0` at include/plugin-db/pin.h:232).
+Breaks the check of fuzz/fuzz_layout.c:213 (`!declared` is `0` at include/plugin-db/pin.h:495).
 Caught by the seed input "lv2-undeclared" of fuzz_layout.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h

@@ -3,7 +3,8 @@ name: fuzz
 # UndefinedBehaviorSanitizer and fuzzed for 60 s each from their seed corpus. Before the run: the seed corpus is what
 # fuzz-corpus writes, every check's mutant record is met on its own seed (make fuzz-records), every fuzz/sabotage/ patch
 # is caught by the check it names (make fuzz-sabotage), and each harness holds its coverage floor with every check
-# reached (make fuzz-coverage). A crashing input is uploaded as the fuzz-findings artifact. make test stays in ci.yml.
+# reached (make fuzz-coverage). A crashing input is uploaded as the fuzz-findings artifact. make test stays in
+# ci.yml, which runs fuzz-corpus-check and fuzz-records too, on a pull request's head before it is merged.
 on:
   push:
     tags: ['v*']

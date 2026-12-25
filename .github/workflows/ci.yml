@@ -188,6 +188,35 @@ jobs:
           gate: sh tools/translate.sh --check
           fill-command: sh tools/translate.sh
 
+  # The records of the fuzz harnesses, before a merge and not first at a tag: each check's mutant record, and each patch of
+  # fuzz/sabotage/, alone must make that check abort on its own seed. Under a minute. The sanitizer builds, the
+  # coverage floor and the fuzzing are fuzz.yml's, at a tag.
+  fuzz-records:
+    name: every fuzz record met (${{ matrix.cell.image }})
+    needs: checks
+    if: needs.checks.outputs.rpm-count != '0'
+    runs-on: ${{ matrix.cell.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: ${{ fromJSON(needs.checks.outputs.rpm) }}
+    container:
+      image: ${{ matrix.cell.image }}
+    steps:
+      - name: clang and libcrypto
+        run: |
+          dnf -y install --setopt=install_weak_deps=False --setopt=retries=10 clang \
+            gcc make git gawk diffutils pkgconf-pkg-config openssl-devel
+      - uses: actions/checkout@v4
+      # fuzz-records changes include/ and puts it back with git
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: The seed corpus is what fuzz-corpus writes
+        run: make fuzz-corpus-check
+      - name: Every check's mutant record is met on its own seed
+        run: make fuzz-records
+
   # every site that writes the version, listed once in version-sites.txt (the list ops devel-bump.py raises)
   version-sites:
     name: the version agrees everywhere it is written

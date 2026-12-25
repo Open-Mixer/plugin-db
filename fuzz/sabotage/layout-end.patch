@@ -1,4 +1,4 @@
-Breaks the check of fuzz/fuzz_layout.c:283 (`free(order);` is `sink(ctx, "\n", 1); free(order);` at include/plugin-db/pin.h:333).
+Breaks the check of fuzz/fuzz_layout.c:283 (`free(order);` is `sink(ctx, "\n", 1); free(order);` at include/plugin-db/pin.h:596).
 Caught by the seed input "clap-basic" of fuzz_layout.
 
 diff --git a/include/plugin-db/pin.h b/include/plugin-db/pin.h
